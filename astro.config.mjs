@@ -13,26 +13,28 @@ export default defineConfig({
 	},
 	fonts: [
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
+			provider: fontProviders.google(),
+			name: 'Newsreader',
+			cssVariable: '--font-newsreader',
+			fallbacks: ['serif'],
+			weights: [400, 700],
+			styles: ['normal', 'italic'],
+		},
+		{
+			provider: fontProviders.google(),
+			name: 'Inconsolata',
+			cssVariable: '--font-inconsolata',
+			fallbacks: ['ui-monospace', 'monospace'],
+			weights: [400],
+			styles: ['normal'],
+		},
+		{
+			provider: fontProviders.google(),
+			name: 'IBM Plex Mono',
+			cssVariable: '--font-plex-mono',
+			fallbacks: ['ui-monospace', 'monospace'],
+			weights: [400],
+			styles: ['normal'],
 		},
 	],
 });
