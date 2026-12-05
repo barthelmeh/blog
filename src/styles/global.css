@@ -1,133 +1,902 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  Design spike. Three themes, switched with ?theme= and remembered locally.
+  arc      — cool gray and one blue, for long reading
+  morning  — newsprint, black ink, a vermilion rule
+  evening  — black nameplate, bright paper, lighter headlines
+*/
 
-:root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+:root,
+html[data-theme='arc'] {
+	--paper: #f3f4f6;
+	--ink: #17181b;
+	--muted: #454b53;
+	--rule: #d5d8de;
+	--accent: #2541b2;
+	--link: #2541b2;
+	--mast-bg: transparent;
+	--mast-ink: #17181b;
+	--mast-muted: #454b53;
+	--code-inline: #e6e8ec;
+	--code-bg: #e6e8ec;
+	--code-ink: #17181b;
+	--token-keyword: #2541b2;
+	--token-string: #1f5c38;
+	--token-comment: #5c6570;
+	--measure: 40rem;
+	--lead-size: 2.65rem;
+	--title-size: 2.45rem;
+	--prose-size: 1.125rem;
+	--leading: 1.65;
+	color-scheme: light;
 }
+
+html[data-theme='morning'] {
+	--paper: #f3ebda;
+	--ink: #1a1612;
+	--muted: #4e463c;
+	--rule: #1a1612;
+	--accent: #8e2118;
+	--link: #1a1612;
+	--mast-bg: transparent;
+	--mast-ink: #1a1612;
+	--mast-muted: #4e463c;
+	--code-inline: #e7dcc6;
+	--code-bg: #e7dcc6;
+	--code-ink: #1a1612;
+	--token-keyword: #8e2118;
+	--token-string: #3f4d32;
+	--token-comment: #6a5d4e;
+	--measure: 44rem;
+	--lead-size: 3.35rem;
+	--title-size: 2.85rem;
+	--prose-size: 1.125rem;
+	--leading: 1.6;
+}
+
+html[data-theme='evening'] {
+	--paper: #fbf8f3;
+	--ink: #1a1714;
+	--muted: #514a43;
+	--rule: #1a1714;
+	--accent: #1a1714;
+	--link: #1a1714;
+	--mast-bg: #1b1916;
+	--mast-ink: #f4ecdf;
+	--mast-muted: #d5c7b2;
+	--code-inline: #efe6d8;
+	--code-bg: #1b1916;
+	--code-ink: #f4ecdf;
+	--token-keyword: #e7c27a;
+	--token-string: #d9c3a2;
+	--token-comment: #c4b5a2;
+	--measure: 40rem;
+	--lead-size: 3.15rem;
+	--title-size: 2.7rem;
+	--prose-size: 1.1625rem;
+	--leading: 1.68;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--paper);
+}
+
 body {
-	font-family: var(--font-newsreader), serif;
 	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-newsreader), 'Iowan Old Style', Palatino, 'Palatino Linotype', serif;
+	font-size: var(--prose-size);
+	font-weight: 400;
+	line-height: var(--leading);
+	font-optical-sizing: auto;
+	font-variant-numeric: lining-nums;
+	text-rendering: optimizeLegibility;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 18px;
-	line-height: 1.7;
-	font-optical-sizing: auto;
+	padding-bottom: 6.5rem;
 }
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+
+html[data-theme='evening'] body {
+	font-variant-numeric: oldstyle-nums;
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
+
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 0;
 }
-h1 {
-	font-size: 3.052em;
+
+a {
+	color: var(--link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.16em;
 }
-h2 {
-	font-size: 2.441em;
+
+a:visited {
+	color: var(--link);
 }
-h3 {
-	font-size: 1.953em;
-}
-h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
+
 strong,
 b {
 	font-weight: 700;
 }
-a {
-	color: var(--accent);
+
+/* Masthead ------------------------------------------------ */
+
+.masthead {
+	background: var(--mast-bg);
+	color: var(--mast-ink);
 }
-a:hover {
-	color: var(--accent);
+
+.masthead-inner,
+.footer-inner,
+main {
+	width: min(var(--measure), calc(100% - 2.5rem));
+	margin-inline: auto;
 }
-p {
-	margin-bottom: 1em;
+
+.masthead-inner {
+	padding: 1.35rem 0 1rem;
 }
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
-img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
-}
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-	font-family: var(--font-inconsolata), ui-monospace, monospace;
-	font-size: 0.9em;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
+
+.edition,
+.volume,
+.issued,
+.meta,
+.section-label,
+.masthead nav a,
+.colophon .meta,
+.spike-label,
+.spike a {
 	font-family: var(--font-plex-mono), ui-monospace, monospace;
-	font-size: 0.8rem;
-	line-height: 1.5;
+	font-variant-numeric: lining-nums;
+	font-weight: 400;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
 }
-pre > code {
-	all: unset;
+
+.edition {
+	margin: 0 0 0.45rem;
+	font-size: 0.68rem;
+	text-align: center;
+	color: var(--mast-muted);
+}
+
+html[data-theme='morning'] .edition {
+	color: var(--accent);
+}
+
+html[data-theme='arc'] .edition {
+	display: none;
+}
+
+.masthead-name {
+	display: block;
+}
+
+.nameplate {
+	text-align: center;
+}
+
+.wordmark {
+	color: inherit;
+	text-decoration: none;
+	font-weight: 700;
+	font-size: 1.85rem;
+	letter-spacing: -0.03em;
+	line-height: 0.95;
+}
+
+.wordmark:visited {
+	color: inherit;
+}
+
+.motto {
+	margin: 0.35rem 0 0;
+	font-style: italic;
+	font-size: 1.05rem;
+	line-height: 1.3;
+	color: var(--mast-muted);
+}
+
+.volume,
+.issued {
+	margin: 0;
+	font-size: 0.66rem;
+	line-height: 1.4;
+	color: var(--mast-muted);
+}
+
+.rules {
+	display: grid;
+	margin: 0.85rem 0 0.75rem;
+}
+
+.rule-thick,
+.rule-thin {
+	display: block;
+	width: 100%;
+	height: 1px;
+	background: var(--rule);
+}
+
+.rule-thin {
+	margin-top: 4px;
+}
+
+.masthead nav {
+	display: flex;
+	justify-content: center;
+	gap: 1.35rem;
+}
+
+.masthead nav a {
+	font-size: 0.68rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.masthead nav a:visited {
+	color: inherit;
+}
+
+.masthead nav a.active {
+	text-decoration: underline;
+	text-underline-offset: 0.35em;
+}
+
+.for-arc,
+.for-morning,
+.for-evening {
+	display: none;
+}
+
+html[data-theme='arc'] .for-arc,
+html[data-theme='morning'] .for-morning,
+html[data-theme='evening'] .for-evening {
+	display: revert;
+}
+
+/* Arc: a quiet bar. Blue is the rule and the links. */
+html[data-theme='arc'] .masthead-inner {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-areas:
+		'name nav'
+		'rules rules';
+	align-items: center;
+	column-gap: 1.5rem;
+	padding-top: 1.1rem;
+}
+
+html[data-theme='arc'] .masthead-name {
+	grid-area: name;
+}
+
+html[data-theme='arc'] .nameplate {
+	text-align: left;
+}
+
+html[data-theme='arc'] .motto {
+	display: none;
+}
+
+html[data-theme='arc'] .masthead nav {
+	grid-area: nav;
+	justify-content: flex-end;
+}
+
+html[data-theme='arc'] .rules {
+	grid-area: rules;
+	margin-bottom: 0;
+}
+
+html[data-theme='arc'] .masthead .rule-thick {
+	height: 2px;
+	background: var(--accent);
+}
+
+html[data-theme='arc'] .rule-thin {
+	display: none;
+}
+
+html[data-theme='arc'] .masthead nav a.active,
+html[data-theme='arc'] .masthead nav a.active:visited {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+/* Morning: centered nameplate, black rule, red rule. */
+html[data-theme='morning'] .masthead-name,
+html[data-theme='evening'] .masthead-name {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	column-gap: 1.25rem;
+}
+
+html[data-theme='morning'] .volume,
+html[data-theme='evening'] .volume {
+	justify-self: start;
+}
+
+html[data-theme='morning'] .issued,
+html[data-theme='evening'] .issued {
+	justify-self: end;
+	text-align: right;
+}
+
+html[data-theme='morning'] .wordmark {
+	font-size: clamp(2.4rem, 6vw, 3.35rem);
+}
+
+html[data-theme='morning'] .masthead .rule-thick {
+	height: 3px;
+	background: var(--ink);
+}
+
+html[data-theme='morning'] .rule-thin {
+	height: 1px;
+	background: var(--accent);
+}
+
+html[data-theme='morning'] .masthead nav a.active {
+	text-decoration-color: var(--accent);
+}
+
+/* Evening: the nameplate is an ink band. Reading stays on bright paper. */
+html[data-theme='evening'] .masthead .rules {
+	display: none;
+}
+
+html[data-theme='evening'] .wordmark {
+	font-style: italic;
+	font-weight: 700;
+	font-size: clamp(2.3rem, 5.5vw, 3.15rem);
+}
+
+html[data-theme='evening'] .masthead-inner {
+	padding-top: 1.15rem;
+	padding-bottom: 1.15rem;
+}
+
+html[data-theme='evening'] .rule-thick {
+	height: 2px;
+	background: var(--ink);
+}
+
+html[data-theme='evening'] .rule-thin {
+	display: none;
+}
+
+/* Home ---------------------------------------------------- */
+
+main {
+	padding: 2.25rem 0 3.5rem;
+}
+
+.standfirst {
+	max-width: 34rem;
+	margin: 0 0 2.4rem;
+	font-size: 1.3rem;
+	font-style: italic;
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+.section-label {
+	margin: 0 0 0.35rem;
+	font-size: 0.68rem;
+	color: var(--muted);
+	font-weight: 400;
+}
+
+html[data-theme='morning'] .section-label {
+	color: var(--accent);
+}
+
+.lead {
+	margin: 0 0 2rem;
+}
+
+.lead a,
+.issue a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lead a:visited,
+.issue a:visited {
+	color: inherit;
+}
+
+.lead h1,
+.article-head h1,
+main > h1 {
+	margin: 0.2rem 0 0.45rem;
+	font-size: var(--title-size);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.lead h1 {
+	font-size: var(--lead-size);
+}
+
+html[data-theme='evening'] .lead h1,
+html[data-theme='evening'] .article-head h1 {
+	font-weight: 400;
+	letter-spacing: -0.02em;
+}
+
+.deck {
+	margin: 0;
+	max-width: 38rem;
+	font-size: 1.2rem;
+	font-style: italic;
+	line-height: 1.45;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+
+.lead .meta,
+.article-head .meta {
+	margin: 0 0 0.35rem;
+	font-size: 0.68rem;
+	color: var(--muted);
+}
+
+html[data-theme='morning'] .lead .meta,
+html[data-theme='morning'] .article-head .kicker {
+	color: var(--accent);
+}
+
+html[data-theme='arc'] .lead .meta,
+html[data-theme='arc'] .article-head .kicker {
+	color: var(--accent);
+}
+
+html[data-theme='morning'] .lead {
+	padding-bottom: 1.2rem;
+	border-bottom: 1px solid var(--ink);
+}
+
+.issue {
+	list-style: none;
+	margin: 0.4rem 0 0;
+	padding: 0;
+}
+
+.issue a {
+	display: grid;
+	align-items: baseline;
+	padding: 0.95rem 0;
+	border-top: 1px solid var(--rule);
+}
+
+.issue-title {
+	display: block;
+	font-size: 1.35rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.issue-deck {
+	display: block;
+	margin-top: 0.15rem;
+	color: var(--muted);
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+html[data-theme='arc'] .lead a:hover h1,
+html[data-theme='arc'] .issue a:hover .issue-title {
+	color: var(--accent);
+}
+
+html[data-theme='morning'] .lead a:hover h1,
+html[data-theme='morning'] .issue a:hover .issue-title,
+html[data-theme='evening'] .lead a:hover h1,
+html[data-theme='evening'] .issue a:hover .issue-title {
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 0.12em;
+	text-decoration-thickness: 1px;
+}
+
+html[data-theme='arc'] .issue a {
+	grid-template-columns: 8.75rem 1fr;
+	column-gap: 1.25rem;
+}
+
+html[data-theme='arc'] .issue-num {
+	display: none;
+}
+
+html[data-theme='arc'] .issue-date {
+	grid-row: 1 / span 2;
+	padding-top: 0.28rem;
+	font-size: 0.68rem;
+	color: var(--muted);
+}
+
+html[data-theme='morning'] .issue a {
+	grid-template-columns: 1fr auto;
+	column-gap: 1rem;
+	border-top-color: var(--ink);
+}
+
+html[data-theme='morning'] .issue {
+	border-bottom: 1px solid var(--ink);
+}
+
+html[data-theme='morning'] .issue-num {
+	display: none;
+}
+
+html[data-theme='morning'] .issue-title {
+	font-size: 1.5rem;
+}
+
+html[data-theme='morning'] .issue-copy {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+html[data-theme='morning'] .issue-date {
+	grid-column: 2;
+	grid-row: 1;
+	font-size: 0.66rem;
+	color: var(--accent);
+}
+
+html[data-theme='evening'] .issue a {
+	grid-template-columns: 2.75rem 1fr;
+	column-gap: 0.85rem;
+	padding: 1.15rem 0;
+}
+
+html[data-theme='evening'] .issue-date {
+	display: none;
+}
+
+html[data-theme='evening'] .issue-num {
+	font-family: var(--font-plex-mono), ui-monospace, monospace;
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	color: var(--muted);
+	font-variant-numeric: lining-nums;
+}
+
+html[data-theme='evening'] .issue-title {
+	font-weight: 400;
+	font-size: 1.6rem;
+}
+
+/* Article ------------------------------------------------- */
+
+.article-head {
+	margin-bottom: 1.75rem;
+	padding-bottom: 1.1rem;
+	border-bottom: 1px solid var(--rule);
+}
+
+html[data-theme='morning'] .article-head {
+	border-bottom: 3px solid var(--ink);
+}
+
+.article-head .deck {
+	margin-top: 0.35rem;
+}
+
+.updated {
+	margin: 0.4rem 0 0;
+	font-style: italic;
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+.draft {
+	margin: 0 0 0.4rem;
+	font-family: var(--font-plex-mono), ui-monospace, monospace;
+	font-size: 0.66rem;
+	font-variant-numeric: lining-nums;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+
+/* Prose --------------------------------------------------- */
+
+.prose {
+	font-size: 1em;
+}
+
+.prose p,
+.prose li {
+	text-wrap: pretty;
+}
+
+.prose p {
+	margin: 0 0 1.05em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+	color: var(--ink);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.prose h1 {
+	margin: 1.6em 0 0.4em;
+	font-size: 1.55rem;
+}
+
+.prose h2 {
+	margin: 1.7em 0 0.4em;
+	font-size: 1.38rem;
+}
+
+.prose h3 {
+	margin: 1.5em 0 0.3em;
+	font-size: 1.15rem;
+}
+
+.prose h4 {
+	margin: 1.3em 0 0.25em;
+	font-size: 1.05rem;
+}
+
+.prose ul,
+.prose ol {
+	margin: 0 0 1.05em;
+	padding-left: 1.2em;
+}
+
+.prose li {
+	margin: 0.25em 0;
+}
+
+.prose a {
+	color: var(--link);
+}
+
+.prose a:visited {
+	color: var(--link);
+}
+
+html[data-theme='morning'] .prose a,
+html[data-theme='evening'] .prose a {
+	text-decoration-color: var(--accent);
+}
+
+html[data-theme='morning'] .prose h2 {
+	padding-top: 0.55rem;
+	border-top: 1px solid var(--ink);
+}
+
+html[data-theme='morning'] .prose > p:first-of-type::first-letter {
+	initial-letter: 3;
+	font-weight: 700;
+	margin-right: 0.06em;
+}
+
+html[data-theme='evening'] .prose > p:first-of-type {
+	font-size: 1.2rem;
+}
+
+.prose blockquote {
+	margin: 1.6rem 0;
+	padding: 0;
+	border: 0;
+	font-style: italic;
+	font-size: 1.28rem;
+	line-height: 1.45;
+}
+
+.prose blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+html[data-theme='arc'] .prose blockquote {
+	border-left: 2px solid var(--accent);
+	padding-left: 1rem;
+	font-size: 1.18rem;
+}
+
+html[data-theme='morning'] .prose blockquote {
+	border-top: 1px solid var(--accent);
+	border-bottom: 1px solid var(--accent);
+	padding: 0.8rem 0;
+}
+
+html[data-theme='evening'] .prose blockquote {
+	padding: 0.25rem 8%;
+	font-size: 1.42rem;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.prose hr {
+	border: 0;
+	border-top: 1px solid var(--rule);
+	margin: 2rem 0;
+}
+
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.98rem;
+}
+
+.prose th,
+.prose td {
+	padding: 0.4em 0.75em 0.4em 0;
+	border-bottom: 1px solid var(--rule);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose :not(pre) > code {
+	font-family: var(--font-inconsolata), ui-monospace, monospace;
+	font-size: 0.92em;
+	font-variant-numeric: lining-nums;
+	background: var(--code-inline);
+	padding: 0.05em 0.28em;
+}
+
+.prose pre,
+.prose pre.astro-code {
+	margin: 1.4rem 0;
+	padding: 1rem 1.1rem;
+	overflow-x: auto;
+	background-color: var(--code-bg);
+	color: var(--code-ink);
+	border: 1px solid color-mix(in srgb, var(--code-ink) 12%, transparent);
+	font-family: var(--font-plex-mono), ui-monospace, monospace;
+	font-size: 0.82rem;
+	font-variant-numeric: lining-nums;
+	line-height: 1.55;
+	--astro-code-foreground: var(--code-ink);
+	--astro-code-background: var(--code-bg);
+	--astro-code-token-constant: var(--code-ink);
+	--astro-code-token-string: var(--token-string);
+	--astro-code-token-comment: var(--token-comment);
+	--astro-code-token-keyword: var(--token-keyword);
+	--astro-code-token-parameter: var(--code-ink);
+	--astro-code-token-function: var(--code-ink);
+	--astro-code-token-string-expression: var(--token-string);
+	--astro-code-token-punctuation: var(--code-ink);
+	--astro-code-token-link: var(--token-keyword);
+}
+
+html[data-theme='evening'] .prose pre {
+	border-color: transparent;
+}
+
+.prose pre code {
 	font-family: inherit;
 	font-size: inherit;
+	background: none;
+	padding: 0;
+	color: inherit;
 }
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
+
+/* Colophon ------------------------------------------------ */
+
+.footer-inner {
+	padding: 0 0 2.5rem;
+	color: var(--muted);
+	font-size: 0.98rem;
+}
+
+.colophon-type {
+	margin: 0.9rem 0 0.25rem;
+}
+
+.footer-inner .meta {
 	margin: 0;
-	font-size: 1.333em;
+	font-size: 0.66rem;
+	letter-spacing: 0.08em;
 }
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+
+html[data-theme='morning'] .footer-inner,
+html[data-theme='evening'] .footer-inner {
+	text-align: center;
 }
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+
+html[data-theme='arc'] .footer-inner .rule-thick {
+	height: 1px;
+	background: var(--rule);
+}
+
+/* Spike switcher ------------------------------------------ */
+
+.spike {
+	position: fixed;
+	z-index: 20;
+	left: 50%;
+	bottom: 1rem;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	max-width: calc(100% - 1rem);
+	padding: 0.4rem 0.45rem 0.4rem 0.75rem;
+	background: #fff;
+	color: #17181b;
+	border: 1px solid #c9ccd1;
+	box-shadow: 0 10px 28px rgba(23, 24, 27, 0.1);
+}
+
+.spike-label {
+	margin: 0;
+	font-size: 0.62rem;
+	letter-spacing: 0.14em;
+	color: #5c6168;
+	white-space: nowrap;
+}
+
+.spike a {
+	font-size: 0.66rem;
+	letter-spacing: 0.06em;
+	text-decoration: none;
+	color: #17181b;
+	padding: 0.42rem 0.6rem;
+	line-height: 1;
+}
+
+.spike a:visited {
+	color: #17181b;
+}
+
+html[data-theme='arc'] .spike a[href*='theme=arc'],
+html[data-theme='morning'] .spike a[href*='theme=morning'],
+html[data-theme='evening'] .spike a[href*='theme=evening'] {
+	background: #17181b;
+	color: #fff;
+}
+
+html[data-theme='arc'] .spike a[href*='theme=arc']:visited,
+html[data-theme='morning'] .spike a[href*='theme=morning']:visited,
+html[data-theme='evening'] .spike a[href*='theme=evening']:visited {
+	color: #fff;
+}
+
+::selection {
+	background: #d9deee;
+	color: var(--ink);
+}
+
+html[data-theme='morning'] ::selection {
+	background: #f0d0c4;
+}
+
+html[data-theme='evening'] ::selection {
+	background: #e7d7bc;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+html[data-theme='evening'] .masthead a:focus-visible {
+	outline-color: var(--mast-ink);
 }
 
 .sr-only {
@@ -138,12 +907,71 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+	html[data-theme='arc'] {
+		--lead-size: 2.05rem;
+		--title-size: 1.95rem;
+	}
+
+	html[data-theme='morning'] {
+		--lead-size: 2.4rem;
+		--title-size: 2.15rem;
+	}
+
+	html[data-theme='evening'] {
+		--lead-size: 2.25rem;
+		--title-size: 2.05rem;
+	}
+
+	html[data-theme='arc'] .masthead-inner {
+		grid-template-columns: 1fr;
+		grid-template-areas:
+			'name'
+			'nav'
+			'rules';
+		row-gap: 0.75rem;
+	}
+
+	html[data-theme='arc'] .masthead nav {
+		justify-content: flex-start;
+	}
+
+	html[data-theme='morning'] .masthead-name,
+	html[data-theme='evening'] .masthead-name {
+		grid-template-columns: 1fr;
+		justify-items: center;
+		row-gap: 0.35rem;
+	}
+
+	html[data-theme='morning'] .volume,
+	html[data-theme='evening'] .volume,
+	html[data-theme='morning'] .issued,
+	html[data-theme='evening'] .issued {
+		justify-self: center;
+		text-align: center;
+	}
+
+	html[data-theme='arc'] .issue a,
+	html[data-theme='morning'] .issue a {
+		grid-template-columns: 1fr;
+		row-gap: 0.2rem;
+	}
+
+	html[data-theme='arc'] .issue-date,
+	html[data-theme='morning'] .issue-copy,
+	html[data-theme='morning'] .issue-date {
+		grid-column: 1;
+		grid-row: auto;
+	}
+
+	.spike {
+		flex-wrap: wrap;
+		justify-content: center;
+		width: max-content;
+	}
 }

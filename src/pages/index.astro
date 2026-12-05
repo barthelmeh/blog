@@ -1,111 +1,59 @@
 ---
-import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
+const [lead, ...rest] = posts;
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<main>
-		<section>
-			<ul>
-				{
-					posts.map((post) => (
-						<li>
-							<a href={`/blog/${post.id}/`}>
-								{post.data.heroImage && (
-									<Image width={720} height={360} src={post.data.heroImage} alt="" />
-								)}
-								{post.data.draft && <p class="draft">Draft</p>}
-								<h2 class="title">{post.data.title}</h2>
-								<p class="date">
-									<FormattedDate date={post.data.pubDate} />
-								</p>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</section>
+		<p class="standfirst for-arc">A public journal on learning software engineering.</p>
+		{
+			lead && (
+				<article class="lead">
+					<a href={`/blog/${lead.id}/`}>
+						<p class="meta">
+							<FormattedDate date={lead.data.pubDate} />
+						</p>
+						{lead.data.draft && <p class="draft">Draft</p>}
+						<h1>{lead.data.title}</h1>
+						<p class="deck">{lead.data.description}</p>
+					</a>
+				</article>
+			)
+		}
+		{
+			rest.length > 0 && (
+				<section>
+					<h2 class="section-label">
+						<span class="for-arc">Recent</span>
+						<span class="for-morning">Also in this edition</span>
+						<span class="for-evening">In this issue</span>
+					</h2>
+					<ol class="issue">
+						{rest.map((post, index) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>
+									<span class="issue-num">{String(index + 2).padStart(2, '0')}</span>
+									<span class="issue-date meta">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+									<span class="issue-copy">
+										<span class="issue-title">
+											{post.data.title}
+											{post.data.draft && ' · Draft'}
+										</span>
+										<span class="issue-deck">{post.data.description}</span>
+									</span>
+								</a>
+							</li>
+						))}
+					</ol>
+				</section>
+			)
+		}
 	</main>
 </Base>
-
-<style>
-	main {
-		width: 960px;
-	}
-	ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 2rem;
-		list-style-type: none;
-		margin: 0;
-		padding: 0;
-	}
-	ul li {
-		width: calc(50% - 1rem);
-	}
-	ul li * {
-		text-decoration: none;
-		transition: 0.2s ease;
-	}
-	ul li:first-child {
-		width: 100%;
-		margin-bottom: 1rem;
-		text-align: center;
-	}
-	ul li:first-child img {
-		width: 100%;
-	}
-	ul li:first-child .title {
-		font-size: 2.369rem;
-	}
-	ul li img {
-		margin-bottom: 0.5rem;
-		border-radius: 12px;
-	}
-	ul li a {
-		display: block;
-	}
-	.title {
-		margin: 0;
-		color: rgb(var(--black));
-		line-height: 1;
-	}
-	.date {
-		margin: 0;
-		color: rgb(var(--gray));
-	}
-	.draft {
-		margin: 0 0 0.35em;
-		color: rgb(var(--gray));
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-	}
-	ul li a:hover h2,
-	ul li a:hover .date {
-		color: rgb(var(--accent));
-	}
-	ul a:hover img {
-		box-shadow: var(--box-shadow);
-	}
-	@media (max-width: 720px) {
-		ul {
-			gap: 0.5em;
-		}
-		ul li {
-			width: 100%;
-			text-align: center;
-		}
-		ul li:first-child {
-			margin-bottom: 0;
-		}
-		ul li:first-child .title {
-			font-size: 1.563em;
-		}
-	}
-</style>

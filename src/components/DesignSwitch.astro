@@ -1,0 +1,18 @@
+---
+const path = Astro.url.pathname;
+
+const themes = [
+	{ id: 'arc', label: 'Gray & blue' },
+	{ id: 'morning', label: 'Morning paper' },
+	{ id: 'evening', label: 'Evening paper' },
+];
+---
+
+<div class="spike">
+	<p class="spike-label">Direction</p>
+	{
+		themes.map((theme) => (
+			<a href={`${path}?theme=${theme.id}`}>{theme.label}</a>
+		))
+	}
+</div>

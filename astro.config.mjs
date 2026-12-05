@@ -7,6 +7,12 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://example.com',
+	markdown: {
+		shikiConfig: {
+			theme: 'css-variables',
+			defaultColor: false,
+		},
+	},
 	integrations: [mdx(), sitemap()],
 	redirects: {
 		'/blog': '/',
