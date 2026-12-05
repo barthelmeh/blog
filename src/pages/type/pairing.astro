@@ -1,0 +1,129 @@
+---
+import { Font } from 'astro:assets';
+
+const sample = `package main
+
+import "fmt"
+
+// accepted reports whether ack is the next byte we expect.
+func accepted(seq, ack int) (string, bool) {
+    next := seq + 1
+    if ack != next {
+        return fmt.Sprintf("missing %d", next), false
+    }
+    return "ok", true
+}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Newsreader, Inconsolata, IBM Plex Mono</title>
+		<Font cssVariable="--font-newsreader" preload />
+		<Font cssVariable="--font-inconsolata" preload />
+		<Font cssVariable="--font-plex-mono" preload />
+	</head>
+	<body>
+		<main>
+			<p class="meta">5 December 2026 <span>Networking</span></p>
+			<h1>A connection is a memory</h1>
+			<p class="lede">
+				A TCP connection is not a thing on the wire. It is two machines remembering a pair of numbers, and
+				agreeing, for a while, to keep them in step.
+			</p>
+			<p>
+				I still picture a tunnel. The picture is useful right up until a packet goes missing and <em>there is nothing there to fall down</em>. What remains is a counter, and a rule for what to do when the next counter is the wrong one.
+			</p>
+			<h2>Sequence numbers</h2>
+			<p>
+				Every byte is numbered. The receiver’s only real sentence is <em>I have everything up to here</em>.
+				That sentence is the connection. The payload is just what rode along with it.
+			</p>
+			<p>
+				The first time I watched one with <code>tcpdump</code>, the bytes I cared about were the counters,
+				not the request. A handshake is three packets and two numbers.
+			</p>
+			<p>
+				The values I kept writing down were <code>x</code>, then <code>this</code>, and eventually
+				<code>this one that is a bit longer</code>. The short ones sit inside the sentence. The long one has to
+				earn the space it takes.
+			</p>
+			<p>Written out, <code>accepted</code> is a small function.</p>
+			<pre><code>{sample}</code></pre>
+			<p>
+				After that, the protocol is the argument about those numbers. Retransmit. Wait. <em>Give up.</em> Most of what I thought was the network is this small piece of state, held at both ends, hoping the other end still agrees.
+			</p>
+		</main>
+	</body>
+</html>
+
+<style>
+	body {
+		margin: 0;
+		padding: 2.5rem 1.25rem 4rem;
+		background: #f7f6f3;
+		color: #2c2825;
+		font-family: var(--font-newsreader), serif;
+		font-size: 1.125rem;
+		line-height: 1.7;
+		font-synthesis: none;
+		font-optical-sizing: auto;
+	}
+	main {
+		max-width: 36rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.meta {
+		margin: 0 0 0.75rem;
+		font-size: 0.95rem;
+		font-style: italic;
+	}
+	.meta span {
+		font-style: normal;
+		margin-left: 0.75rem;
+	}
+	h1 {
+		margin: 0 0 1rem;
+		font-size: 2.15rem;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+	h2 {
+		margin: 2rem 0 0.6rem;
+		font-size: 1.35rem;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	p {
+		margin: 0 0 1rem;
+	}
+	.lede {
+		font-size: 1.2rem;
+		line-height: 1.55;
+	}
+	p code {
+		padding: 0.08em 0.28em;
+		border-radius: 0.2em;
+		background: #eceae4;
+		font-family: var(--font-inconsolata), ui-monospace, monospace;
+		font-size: 0.9em;
+		line-height: 1;
+	}
+	pre {
+		margin: 0 0 1.25rem;
+		padding: 1rem 1.1rem;
+		overflow-x: auto;
+		background: #1c1915;
+		color: #f4f1ea;
+		font-family: var(--font-plex-mono), ui-monospace, monospace;
+		font-size: 0.8rem;
+		line-height: 1.5;
+	}
+	pre code {
+		font-family: inherit;
+		font-size: inherit;
+	}
+</style>

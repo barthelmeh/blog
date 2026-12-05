@@ -10,6 +10,19 @@ export function getStaticPaths() {
 }
 
 const { face } = Astro.props;
+
+const sample = `package main
+
+import "fmt"
+
+// accepted reports whether ack is the next byte we expect.
+func accepted(seq, ack int) (string, bool) {
+    next := seq + 1
+    if ack != next {
+        return fmt.Sprintf("missing %d", next), false
+    }
+    return "ok", true
+}`;
 ---
 
 <!doctype html>
@@ -18,11 +31,14 @@ const { face } = Astro.props;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{face.label}</title>
-		{face.id === 'literata' && <Font cssVariable="--font-literata" preload />}
-		{face.id === 'dm-sans' && <Font cssVariable="--font-dm-sans" preload />}
-		{face.id === 'newsreader' && <Font cssVariable="--font-newsreader" preload />}
+		<Font cssVariable="--font-newsreader" preload />
+		{face.id === 'plex-mono' && <Font cssVariable="--font-plex-mono" preload />}
+		{face.id === 'jetbrains-mono' && <Font cssVariable="--font-jetbrains-mono" preload />}
+		{face.id === 'inconsolata' && <Font cssVariable="--font-inconsolata" preload />}
 	</head>
-	<body style={`font-family: var(${face.cssVariable}), ${face.generic}`}>
+	<body
+		style={`--mono: var(${face.cssVariable}); --inline-code-size: ${face.inlineSize}; font-family: var(--font-newsreader), serif`}
+	>
 		<nav>
 			{
 				faces.map((item) => (
@@ -52,9 +68,13 @@ const { face } = Astro.props;
 				The first time I watched one with <code>tcpdump</code>, the bytes I cared about were the counters,
 				not the request. A handshake is three packets and two numbers.
 			</p>
-			<pre><code>IP 10.0.0.4.51322 > 93.184.216.34.443: Flags [S], seq 18273645
-IP 93.184.216.34.443 > 10.0.0.4.51322: Flags [S.], seq 9910283, ack 18273646
-IP 10.0.0.4.51322 > 93.184.216.34.443: Flags [.], ack 9910284</code></pre>
+			<p>
+				The values I kept writing down were <code>x</code>, then <code>this</code>, and eventually
+				<code>this one that is a bit longer</code>. The short ones sit inside the sentence. The long one has to
+				earn the space it takes.
+			</p>
+			<p>Written out, the check is a small function.</p>
+			<pre><code>{sample}</code></pre>
 			<p>
 				After that, the protocol is the argument about those numbers. Retransmit. Wait. <em>Give up.</em> Most of what I thought was the network is this small piece of state, held at both ends, hoping the other end still agrees.
 			</p>
@@ -75,6 +95,7 @@ IP 10.0.0.4.51322 > 93.184.216.34.443: Flags [.], ack 9910284</code></pre>
 	}
 	nav {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 1.25rem;
 		max-width: 36rem;
 		margin: 0 auto 0.75rem;
@@ -129,12 +150,14 @@ IP 10.0.0.4.51322 > 93.184.216.34.443: Flags [.], ack 9910284</code></pre>
 		line-height: 1.55;
 	}
 	code {
-		font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.84em;
+		font-family: var(--mono), ui-monospace, monospace;
 	}
 	p code {
-		padding: 0.1em 0.3em;
+		padding: 0.08em 0.28em;
+		border-radius: 0.2em;
 		background: #eceae4;
+		font-size: var(--inline-code-size);
+		line-height: 1;
 	}
 	pre {
 		margin: 0 0 1.25rem;

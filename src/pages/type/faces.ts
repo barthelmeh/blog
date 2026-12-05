@@ -1,25 +1,23 @@
 export const faces = [
 	{
-		id: 'literata',
-		label: 'Literata',
-		cssVariable: '--font-literata',
-		generic: 'serif',
-		note: 'Recommendation. A text serif drawn for long reading on screens. The italic is the quiet part.',
+		id: 'plex-mono',
+		label: 'IBM Plex Mono',
+		cssVariable: '--font-plex-mono',
+		inlineSize: '0.82em',
+		note: 'Recommendation. A humanist mono, calm in a sentence and in a block.',
 	},
 	{
-		id: 'dm-sans',
-		label: 'DM Sans',
-		cssVariable: '--font-dm-sans',
-		generic: 'sans-serif',
-		note: 'The plain modern sans. This is the neighbourhood Inter lives in.',
+		id: 'jetbrains-mono',
+		label: 'JetBrains Mono',
+		cssVariable: '--font-jetbrains-mono',
+		inlineSize: '0.82em',
+		note: 'The editor face. Taller, and familiar from programming sites.',
 	},
 	{
-		id: 'newsreader',
-		label: 'Newsreader',
-		cssVariable: '--font-newsreader',
-		generic: 'serif',
-		note: 'The niche one. An editorial serif: sharper titles, a more written italic. Closer to the Perpetua feeling.',
+		id: 'inconsolata',
+		label: 'Inconsolata',
+		cssVariable: '--font-inconsolata',
+		inlineSize: '0.9em',
+		note: 'The quiet one. Lighter, and drawn for setting code alongside text.',
 	},
 ] as const;
-
-export type FaceId = (typeof faces)[number]['id'];
