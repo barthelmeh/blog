@@ -1,16 +1,23 @@
 ---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+
 const year = new Date().getFullYear();
 ---
 
-<footer>
+<footer class="colophon">
 	<div class="footer-inner">
-		<div class="rules" aria-hidden="true">
-			<span class="rule-thick"></span>
-			<span class="rule-thin"></span>
+		<div class="rule-stack rule-stack-major" aria-hidden="true"><span></span></div>
+		<div class="colophon-bar">
+			<a class="colophon-name" href="/">{SITE_TITLE}</a>
+			<nav>
+				<HeaderLink href="/">Writing</HeaderLink>
+				<HeaderLink href="/about">About</HeaderLink>
+			</nav>
+			<p class="meta">© {year}</p>
 		</div>
 		<p class="colophon-type">
 			Set in Newsreader, with Inconsolata in the sentence and IBM Plex Mono for code.
 		</p>
-		<p class="meta">© {year}</p>
 	</div>
 </footer>

@@ -1,4 +1,5 @@
 ---
+import StoryCard from '../components/StoryCard.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
@@ -6,49 +7,68 @@ import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
 const [lead, ...rest] = posts;
+const leadKicker = lead?.data.tags[0] ?? 'Notes';
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<main>
-		<p class="standfirst for-arc">A public journal on learning software engineering.</p>
+	<main class="front">
 		{
 			lead && (
-				<article class="lead">
-					<a href={`/blog/${lead.id}/`}>
-						<p class="meta">
-							<FormattedDate date={lead.data.pubDate} />
-						</p>
-						{lead.data.draft && <p class="draft">Draft</p>}
-						<h1>{lead.data.title}</h1>
-						<p class="deck">{lead.data.description}</p>
-					</a>
-				</article>
+				<div class="front-top">
+					<div class="lead-frame">
+						<article class="lead">
+							<a href={`/blog/${lead.id}/`}>
+								<p class="kicker">
+									{leadKicker}
+									{lead.data.draft && ' · Draft'}
+								</p>
+								<h1>{lead.data.title}</h1>
+								<p class="deck">{lead.data.description}</p>
+								<p class="meta">
+									<FormattedDate date={lead.data.pubDate} format="long" />
+								</p>
+							</a>
+						</article>
+					</div>
+					{
+						rest.length > 0 && (
+							<aside class="rail">
+								<h2 class="rail-label">Also in this edition</h2>
+								<ol>
+									{rest.slice(0, 1).map((post) => (
+										<li>
+											<StoryCard post={post} />
+										</li>
+									))}
+								</ol>
+							</aside>
+						)
+					}
+				</div>
+			)
+		}
+		{
+			rest.length > 1 && (
+				<section class="briefs for-broadsheet">
+					<h2 class="section-break"><span>In this edition</span></h2>
+					<ol>
+						{rest.slice(1).map((post) => (
+							<li>
+								<StoryCard post={post} />
+							</li>
+						))}
+					</ol>
+				</section>
 			)
 		}
 		{
 			rest.length > 0 && (
-				<section>
-					<h2 class="section-label">
-						<span class="for-arc">Recent</span>
-						<span class="for-morning">Also in this edition</span>
-						<span class="for-evening">In this issue</span>
-					</h2>
-					<ol class="issue">
-						{rest.map((post, index) => (
+				<section class="briefs for-register">
+					<h2 class="section-break"><span>The rest of the paper</span></h2>
+					<ol>
+						{rest.map((post) => (
 							<li>
-								<a href={`/blog/${post.id}/`}>
-									<span class="issue-num">{String(index + 2).padStart(2, '0')}</span>
-									<span class="issue-date meta">
-										<FormattedDate date={post.data.pubDate} />
-									</span>
-									<span class="issue-copy">
-										<span class="issue-title">
-											{post.data.title}
-											{post.data.draft && ' · Draft'}
-										</span>
-										<span class="issue-deck">{post.data.description}</span>
-									</span>
-								</a>
+								<StoryCard post={post} />
 							</li>
 						))}
 					</ol>

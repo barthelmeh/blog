@@ -2,34 +2,38 @@
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 
-const issued = new Date().toLocaleDateString('en-GB', {
+const folio = new Date().toLocaleDateString('en-GB', {
+	weekday: 'long',
 	day: 'numeric',
 	month: 'long',
 	year: 'numeric',
 });
+const weekday = new Date().toLocaleDateString('en-GB', { weekday: 'long' });
 ---
 
 <header class="masthead">
 	<div class="masthead-inner">
-		<p class="edition">
-			<span class="for-morning">Morning edition</span>
-			<span class="for-evening">Evening edition</span>
-		</p>
-		<div class="masthead-name">
-			<p class="volume for-morning for-evening">Vol. I</p>
-			<div class="nameplate">
-				<a class="wordmark" href="/">{SITE_TITLE}</a>
-				<p class="motto">Learning in public</p>
-			</div>
-			<p class="issued for-morning for-evening">{issued}</p>
+		<div class="flag-row">
+			<p class="ear">
+				<span>Vol. I</span>
+				<span>No. 1</span>
+			</p>
+			<a class="wordmark" href="/">{SITE_TITLE}</a>
+			<p class="ear ear-right">{weekday}</p>
 		</div>
-		<div class="rules" aria-hidden="true">
-			<span class="rule-thick"></span>
-			<span class="rule-thin"></span>
+		<p class="motto">Learning in public</p>
+		<div class="rule-stack rule-stack-major" aria-hidden="true"><span></span></div>
+		<div class="dateline">
+			<p class="dateline-side">
+				<span class="for-broadsheet">Morning edition</span>
+				<span class="for-register">City edition</span>
+			</p>
+			<nav>
+				<HeaderLink href="/">Writing</HeaderLink>
+				<HeaderLink href="/about">About</HeaderLink>
+			</nav>
+			<p class="dateline-side dateline-date">{folio}</p>
 		</div>
-		<nav>
-			<HeaderLink href="/">Writing</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-		</nav>
+		<div class="rule-stack rule-stack-minor" aria-hidden="true"><span></span></div>
 	</div>
 </header>

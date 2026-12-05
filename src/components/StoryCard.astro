@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const kicker = post.data.tags[0] ?? 'Notes';
+---
+
+<a href={`/blog/${post.id}/`}>
+	<span class="story-main">
+		<span class="kicker">
+			{kicker}
+			{post.data.draft && ' · Draft'}
+		</span>
+		<span class="issue-title">{post.data.title}</span>
+		<span class="issue-deck">{post.data.description}</span>
+	</span>
+	<span class="meta issue-date">
+		<FormattedDate date={post.data.pubDate} />
+	</span>
+</a>

@@ -14,12 +14,16 @@ const kicker = tags[0] ?? 'Notes';
 		<article>
 			<header class="article-head">
 				{draft && <p class="draft">Draft</p>}
-				<p class="meta kicker">{kicker}</p>
+				<p class="kicker">{kicker}</p>
 				<h1>{title}</h1>
 				<p class="deck">{description}</p>
-				<p class="meta">
-					<FormattedDate date={pubDate} format="long" />
-				</p>
+				<div class="byline">
+					<span class="byline-rule" aria-hidden="true"></span>
+					<p class="meta">
+						<FormattedDate date={pubDate} format="long" />
+					</p>
+					<span class="byline-rule" aria-hidden="true"></span>
+				</div>
 				{
 					updatedDate && (
 						<p class="updated">

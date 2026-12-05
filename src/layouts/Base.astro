@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { title, description, image } = Astro.props;
+const path = Astro.url.pathname;
+const isFront = path === '/' || path === '';
 ---
 
 <!doctype html>
@@ -19,7 +21,7 @@ const { title, description, image } = Astro.props;
 	<head>
 		<script is:inline>
 			(function () {
-				var themes = ['arc', 'morning', 'evening'];
+				var themes = ['broadsheet', 'register'];
 				var fromQuery = new URLSearchParams(location.search).get('theme');
 				var stored = null;
 				try {
@@ -30,7 +32,7 @@ const { title, description, image } = Astro.props;
 						? fromQuery
 						: themes.indexOf(stored) !== -1
 							? stored
-							: 'arc';
+							: 'broadsheet';
 				document.documentElement.setAttribute('data-theme', theme);
 				try {
 					localStorage.setItem('design-spike', theme);
@@ -39,7 +41,7 @@ const { title, description, image } = Astro.props;
 		</script>
 		<BaseHead title={title} description={description} image={image} />
 	</head>
-	<body>
+	<body class={isFront ? 'is-front' : 'is-inside'}>
 		<Header />
 		<slot />
 		<Footer />
