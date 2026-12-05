@@ -1,0 +1,62 @@
+---
+import { faces } from './faces';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Type</title>
+	</head>
+	<body>
+		<main>
+			<h1>Type</h1>
+			<ul>
+				{
+					faces.map((face) => (
+						<li>
+							<a href={`/type/${face.id}`}>{face.label}</a>
+							<span>{face.note}</span>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+	</body>
+</html>
+
+<style>
+	body {
+		margin: 0;
+		padding: 3rem 1.25rem;
+		background: #f7f6f3;
+		color: #1c1915;
+		font-family: Georgia, 'Iowan Old Style', serif;
+		font-size: 1.25rem;
+	}
+	main {
+		max-width: 38rem;
+		margin: 0 auto;
+	}
+	h1 {
+		font-size: 1.5rem;
+		font-weight: 600;
+	}
+	ul {
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		margin: 0 0 1rem;
+	}
+	a {
+		color: inherit;
+	}
+	span {
+		display: block;
+		margin-top: 0.2rem;
+		color: #6b645c;
+		font-size: 1rem;
+	}
+</style>

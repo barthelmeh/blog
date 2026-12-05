@@ -1,0 +1,151 @@
+---
+import { Font } from 'astro:assets';
+import { faces } from './faces';
+
+export function getStaticPaths() {
+	return faces.map((face) => ({
+		params: { face: face.id },
+		props: { face },
+	}));
+}
+
+const { face } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{face.label}</title>
+		{face.id === 'literata' && <Font cssVariable="--font-literata" preload />}
+		{face.id === 'dm-sans' && <Font cssVariable="--font-dm-sans" preload />}
+		{face.id === 'newsreader' && <Font cssVariable="--font-newsreader" preload />}
+	</head>
+	<body style={`font-family: var(${face.cssVariable}), ${face.generic}`}>
+		<nav>
+			{
+				faces.map((item) => (
+					<a href={`/type/${item.id}`} aria-current={item.id === face.id ? 'page' : undefined}>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+		<p class="note">{face.note}</p>
+		<main>
+			<p class="meta">5 December 2026 <span>Networking</span></p>
+			<h1>A connection is a memory</h1>
+			<p class="lede">
+				A TCP connection is not a thing on the wire. It is two machines remembering a pair of numbers, and
+				agreeing, for a while, to keep them in step.
+			</p>
+			<p>
+				I still picture a tunnel. The picture is useful right up until a packet goes missing and <em>there is nothing there to fall down</em>. What remains is a counter, and a rule for what to do when the next counter is the wrong one.
+			</p>
+			<h2>Sequence numbers</h2>
+			<p>
+				Every byte is numbered. The receiver’s only real sentence is <em>I have everything up to here</em>.
+				That sentence is the connection. The payload is just what rode along with it.
+			</p>
+			<p>
+				The first time I watched one with <code>tcpdump</code>, the bytes I cared about were the counters,
+				not the request. A handshake is three packets and two numbers.
+			</p>
+			<pre><code>IP 10.0.0.4.51322 > 93.184.216.34.443: Flags [S], seq 18273645
+IP 93.184.216.34.443 > 10.0.0.4.51322: Flags [S.], seq 9910283, ack 18273646
+IP 10.0.0.4.51322 > 93.184.216.34.443: Flags [.], ack 9910284</code></pre>
+			<p>
+				After that, the protocol is the argument about those numbers. Retransmit. Wait. <em>Give up.</em> Most of what I thought was the network is this small piece of state, held at both ends, hoping the other end still agrees.
+			</p>
+		</main>
+	</body>
+</html>
+
+<style>
+	body {
+		margin: 0;
+		padding: 2.5rem 1.25rem 4rem;
+		background: #f7f6f3;
+		color: #2c2825;
+		font-size: 1.125rem;
+		line-height: 1.7;
+		font-synthesis: none;
+		font-optical-sizing: auto;
+	}
+	nav {
+		display: flex;
+		gap: 1.25rem;
+		max-width: 36rem;
+		margin: 0 auto 0.75rem;
+		font-size: 0.95rem;
+	}
+	nav a {
+		color: inherit;
+		text-decoration: none;
+	}
+	nav a[aria-current='page'] {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+	.note,
+	main {
+		max-width: 36rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.note {
+		margin-top: 0;
+		color: #6b645c;
+		font-size: 0.95rem;
+		line-height: 1.45;
+	}
+	.meta {
+		margin: 2rem 0 0.75rem;
+		font-size: 0.95rem;
+		font-style: italic;
+	}
+	.meta span {
+		font-style: normal;
+		margin-left: 0.75rem;
+	}
+	h1 {
+		margin: 0 0 1rem;
+		font-size: 2.15rem;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+	h2 {
+		margin: 2rem 0 0.6rem;
+		font-size: 1.35rem;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	p {
+		margin: 0 0 1rem;
+	}
+	.lede {
+		font-size: 1.2rem;
+		line-height: 1.55;
+	}
+	code {
+		font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.84em;
+	}
+	p code {
+		padding: 0.1em 0.3em;
+		background: #eceae4;
+	}
+	pre {
+		margin: 0 0 1.25rem;
+		padding: 1rem 1.1rem;
+		overflow-x: auto;
+		background: #1c1915;
+		color: #f4f1ea;
+		font-size: 0.8rem;
+		line-height: 1.5;
+	}
+	pre code {
+		font-size: inherit;
+	}
+</style>
