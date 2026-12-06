@@ -4,7 +4,7 @@
 	--hairline: rgba(28, 36, 34, 0.16);
 	--stone: #e6e7e4;
 	--accent: #1a6b62;
-	--quiet: rgba(28, 36, 34, 0.62);
+	--quiet: rgba(28, 36, 34, 0.66);
 	--serif: var(--font-newsreader), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
 	--mono: var(--font-plex-mono), ui-monospace, monospace;
 	--code: var(--font-inconsolata), ui-monospace, monospace;
@@ -113,7 +113,8 @@ img {
 	color: var(--accent);
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav a.is-active {
 	color: var(--ink);
 }
 
@@ -504,6 +505,14 @@ button.round-btn {
 	line-height: 1.3;
 }
 
+.essay-body a,
+.essay-body a:hover,
+.essay-body a:focus-visible {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
 .essay-body p {
 	margin: 0 0 1em;
 }
@@ -570,44 +579,48 @@ button.round-btn {
 
 @media (min-width: 800px) {
 	.piece {
-		display: flex;
-		align-items: flex-start;
-		justify-content: flex-start;
-		gap: clamp(28px, 4vw, 72px);
-		transition: gap 0.4s ease;
+		display: grid;
+		grid-template-columns: 280px minmax(0, 680px);
+		grid-template-areas:
+			"meta title"
+			"meta body";
+		column-gap: clamp(28px, 4vw, 72px);
+		align-items: start;
+		justify-content: start;
+		transition: column-gap 0.4s ease, grid-template-columns 0.4s ease;
+	}
+
+	.essay-title {
+		grid-area: title;
 	}
 
 	.meta-col {
-		width: 280px;
-		flex: 0 0 280px;
-		transition: flex-basis 0.4s ease, width 0.4s ease, margin-bottom 0.4s ease;
+		grid-area: meta;
+		transition: margin-bottom 0.4s ease;
+	}
+
+	.essay {
+		grid-area: body;
+		max-width: none;
 	}
 
 	.piece.is-margin-hidden {
-		gap: 24px;
-	}
-
-	.piece.is-margin-hidden .meta-col {
-		width: 84px;
-		flex-basis: 84px;
+		grid-template-columns: 84px minmax(0, 680px);
+		column-gap: 24px;
 	}
 
 	.margin-body-inner {
 		width: 280px;
 	}
-
-	.essay {
-		flex: 1 1 680px;
-	}
 }
 
 @media (min-width: 1100px) {
 	.piece {
-		gap: 72px;
+		column-gap: 72px;
 	}
 
 	.piece.is-margin-hidden {
-		gap: 24px;
+		column-gap: 24px;
 	}
 
 	.meta-col {
@@ -622,29 +635,19 @@ button.round-btn {
 		flex-direction: column;
 	}
 
-	.piece .essay {
-		display: contents;
-	}
-
 	.essay-title {
-		order: 1;
 		max-width: none;
 		margin-bottom: 1.35rem;
 		font-size: clamp(36px, 9vw, 48px);
 	}
 
 	.meta-col {
-		order: 2;
 		margin-bottom: 2.25rem;
 		transition: margin-bottom 0.4s ease;
 	}
 
 	.piece.is-margin-hidden .meta-col {
 		margin-bottom: 1.15rem;
-	}
-
-	.essay-body {
-		order: 3;
 	}
 
 	.essay {

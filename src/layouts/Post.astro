@@ -28,6 +28,7 @@ const topic = tags[0];
 
 <Base title={title} description={description}>
 	<main class="piece">
+		<h1 class="essay-title">{title}</h1>
 		<aside class="meta-col">
 			<div class="margin-tools">
 				<a class="round-btn" href="/" aria-label="Back to writing">
@@ -130,7 +131,7 @@ const topic = tags[0];
 							</nav>
 						)
 					}
-					<figure class="fig">
+					<figure class="fig" aria-hidden="true">
 						<div class="mark-frame" data-mark data-mode="live" data-slug={slug}></div>
 						<figcaption class="figcap">Fig. 1</figcaption>
 					</figure>
@@ -139,7 +140,6 @@ const topic = tags[0];
 		</aside>
 
 		<article class="essay">
-			<h1 class="essay-title">{title}</h1>
 			<div class="essay-body">
 				<slot />
 			</div>

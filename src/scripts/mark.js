@@ -212,46 +212,18 @@
     running.delete(el);
   }
 
-  function showHover(el) {
-    document.querySelectorAll('[data-mark][data-mode="hover"].is-on').forEach(function (other) {
-      if (other !== el) hideHover(other);
-    });
-    el.classList.add("is-on");
-    var width = el.clientWidth || (el.parentElement ? el.parentElement.clientWidth : 0);
-    if (width > 1) draw(el, width, 36);
-    start(el, true);
+  function pieceHidden(el) {
+    var piece = el.closest(".piece");
+    return !!(piece && piece.classList.contains("is-margin-hidden"));
   }
 
-  function hideHover(el) {
-    el.classList.remove("is-on");
-    stop(el);
-  }
-
-  function bindHover(el) {
-    var row = el.closest(".index-row");
-    var link = row ? row.querySelector(".row-title") : null;
-    if (!link) return;
-
-    function leave(event) {
-      var next = event.relatedTarget;
-      if (next && (link.contains(next) || el.contains(next))) return;
-      hideHover(el);
+  function syncLive(el, reset) {
+    if (pieceHidden(el) || reduced) {
+      stop(el);
+      if (reduced) placeDot(el, 0);
+      return;
     }
-
-    link.addEventListener("mouseenter", function () {
-      showHover(el);
-    });
-    link.addEventListener("mouseleave", leave);
-    el.addEventListener("mouseenter", function () {
-      showHover(el);
-    });
-    el.addEventListener("mouseleave", leave);
-    link.addEventListener("focus", function () {
-      showHover(el);
-    });
-    link.addEventListener("blur", function () {
-      hideHover(el);
-    });
+    start(el, reset);
   }
 
   function mountLive(el) {
@@ -259,7 +231,7 @@
     var height = el.clientHeight;
     if (width < 2 || height < 2) return;
     draw(el, width, height);
-    start(el, !el._t0);
+    syncLive(el, !el._t0);
   }
 
   function bindContents() {
@@ -327,37 +299,38 @@
         var el = entry.target;
         var width = Math.round(entry.contentRect.width);
         if (width < 2) return;
-        if (el.getAttribute("data-mode") === "live") {
-          var height = Math.round(el.clientHeight);
-          if (height < 2) return;
-          draw(el, width, height);
-          start(el, false);
-        } else if (el.classList.contains("is-on")) {
-          draw(el, width, 36);
-          start(el, false);
-        }
+        if (el.getAttribute("data-mode") !== "live") return;
+        var height = Math.round(el.clientHeight);
+        if (height < 2) return;
+        draw(el, width, height);
+        syncLive(el, false);
       });
     }) : null;
 
     marks.forEach(function (el) {
+      if (el.getAttribute("data-mode") !== "live") return;
       if (ro) ro.observe(el);
-      if (el.getAttribute("data-mode") === "live") mountLive(el);
-      else bindHover(el);
+      mountLive(el);
     });
 
     bindContents();
+
+    var piece = document.querySelector(".piece");
+    if (piece && "MutationObserver" in window) {
+      new MutationObserver(function () {
+        marks.forEach(function (el) {
+          if (el.getAttribute("data-mode") !== "live") return;
+          syncLive(el, false);
+        });
+      }).observe(piece, { attributes: true, attributeFilter: ["class"] });
+    }
 
     if (motion.addEventListener) {
       motion.addEventListener("change", function () {
         reduced = motion.matches;
         marks.forEach(function (el) {
-          var live = el.getAttribute("data-mode") === "live";
-          if (reduced) {
-            stop(el);
-            placeDot(el, 0);
-          } else if (live || el.classList.contains("is-on")) {
-            start(el, true);
-          }
+          if (el.getAttribute("data-mode") !== "live") return;
+          syncLive(el, true);
         });
       });
     }

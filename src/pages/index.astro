@@ -11,6 +11,7 @@ const [featured, ...earlier] = posts;
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<main>
+		<h1 class="sr-only">Writing</h1>
 		{
 			featured && (
 				<a class="featured" href={`/blog/${featured.id}/`}>

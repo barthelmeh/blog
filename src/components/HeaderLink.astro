@@ -5,12 +5,19 @@ type Props = HTMLAttributes<'a'>;
 
 const { href, class: className, ...props } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive =
-	href === '/'
+const hrefPath = typeof href === 'string' ? href.replace(/\/$/, '') || '/' : '';
+const isCurrent = hrefPath !== '' && pathname === hrefPath;
+const isSection =
+	hrefPath === '/'
 		? pathname === '/' || pathname.startsWith('/blog')
-		: pathname === href || pathname.startsWith(`${href}/`);
+		: hrefPath !== '' && (isCurrent || pathname.startsWith(`${hrefPath}/`));
 ---
 
-<a href={href} class:list={[className]} aria-current={isActive ? 'page' : undefined} {...props}>
+<a
+	href={href}
+	class:list={[className, { 'is-active': isSection }]}
+	aria-current={isCurrent ? 'page' : undefined}
+	{...props}
+>
 	<slot />
 </a>
