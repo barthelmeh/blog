@@ -1,109 +1,165 @@
 ---
-import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Base from './Base.astro';
+import { readingTime } from '../lib/posts';
 
-type Props = CollectionEntry<'blog'>['data'];
+interface Heading {
+	depth: number;
+	slug: string;
+	text: string;
+}
 
-const { title, description, pubDate, updatedDate, heroImage, tags, draft } = Astro.props;
+interface Props {
+	title: string;
+	description: string;
+	pubDate: Date;
+	updatedDate?: Date;
+	tags: string[];
+	draft?: boolean;
+	slug: string;
+	body?: string;
+	headings: Heading[];
+}
+
+const { title, description, pubDate, updatedDate, tags, draft, slug, body, headings } = Astro.props;
+const contents = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const topic = tags[0];
 ---
 
-<Base title={title} description={description} image={heroImage}>
-	<main>
-		<article>
-			<div class="hero-image">
-				{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+<Base title={title} description={description}>
+	<main class="piece">
+		<aside class="meta-col">
+			<div class="margin-tools">
+				<a class="round-btn" href="/" aria-label="Back to writing">
+					<svg
+						viewBox="0 0 24 24"
+						width="16"
+						height="16"
+						aria-hidden="true"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M19 12H6"></path>
+						<path d="M11 7l-5 5 5 5"></path>
+					</svg>
+				</a>
+				<button
+					class="round-btn margin-toggle"
+					type="button"
+					aria-expanded="true"
+					aria-controls="margin-body"
+					aria-label="Hide the margin"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						width="16"
+						height="16"
+						aria-hidden="true"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linejoin="round"
+					>
+						<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"></rect>
+						<path d="M9 4.5v15"></path>
+					</svg>
+				</button>
 			</div>
-			<div class="prose">
-				<div class="title">
-					<div class="date">
-						<FormattedDate date={pubDate} />
-						{updatedDate && (
-							<div class="last-updated-on">
-								Last updated on <FormattedDate date={updatedDate} />
-							</div>
-						)}
+			<div class="margin-body" id="margin-body">
+				<div class="margin-body-inner">
+					<div class="meta-row">
+						<div class="k">Date</div>
+						<div class="v"><FormattedDate date={pubDate} /></div>
 					</div>
-					{draft && <p class="draft">Draft</p>}
-					<h1>{title}</h1>
 					{
-						tags.length > 0 && (
-							<ul class="tags">
-								{tags.map((tag) => (
-									<li>{tag}</li>
-								))}
-							</ul>
+						updatedDate && (
+							<div class="meta-row">
+								<div class="k">Updated</div>
+								<div class="v">
+									<FormattedDate date={updatedDate} />
+								</div>
+							</div>
 						)
 					}
-					<hr />
+					<div class="meta-row">
+						<div class="k">Reading time</div>
+						<div class="v">{readingTime(body)}</div>
+					</div>
+					{
+						topic && (
+							<div class="meta-row">
+								<div class="k">Topic</div>
+								<div class="v">
+									<span class="pill">{topic}</span>
+								</div>
+							</div>
+						)
+					}
+					{
+						draft && (
+							<div class="meta-row">
+								<div class="k">Status</div>
+								<div class="v">Draft</div>
+							</div>
+						)
+					}
+					{
+						description && (
+							<div class="meta-row meta-row--note">
+								<div class="k">Working through</div>
+								<p class="meta-note">{description}</p>
+							</div>
+						)
+					}
+					{
+						contents.length > 0 && (
+							<nav class="contents" aria-label="Contents">
+								<div class="k">Contents</div>
+								<ol>
+									{contents.map((heading) => (
+										<li>
+											<a class:list={{ 'depth-3': heading.depth === 3 }} href={`#${heading.slug}`}>
+												{heading.text}
+											</a>
+										</li>
+									))}
+								</ol>
+							</nav>
+						)
+					}
+					<figure class="fig">
+						<div class="mark-frame" data-mark data-mode="live" data-slug={slug}></div>
+						<figcaption class="figcap">Fig. 1</figcaption>
+					</figure>
 				</div>
+			</div>
+		</aside>
+
+		<article class="essay">
+			<h1 class="essay-title">{title}</h1>
+			<div class="essay-body">
 				<slot />
 			</div>
 		</article>
 	</main>
 </Base>
 
-<style>
-	main {
-		width: calc(100% - 2em);
-		max-width: 100%;
-		margin: 0;
+<script>
+	const piece = document.querySelector('.piece');
+	const toggle = document.querySelector('.margin-toggle');
+	const margin = document.getElementById('margin-body');
+	if (piece && toggle && margin) {
+		toggle.addEventListener('click', () => {
+			const hidden = piece.classList.toggle('is-margin-hidden');
+			toggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+			toggle.setAttribute('aria-label', hidden ? 'Show the margin' : 'Hide the margin');
+			margin.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+			if (hidden) margin.setAttribute('inert', '');
+			else margin.removeAttribute('inert');
+		});
 	}
-	.hero-image {
-		width: 100%;
-	}
-	.hero-image img {
-		display: block;
-		margin: 0 auto;
-		border-radius: 12px;
-		box-shadow: var(--box-shadow);
-	}
-	.prose {
-		width: 720px;
-		max-width: calc(100% - 2em);
-		margin: auto;
-		padding: 1em;
-		color: rgb(var(--gray-dark));
-	}
-	.title {
-		margin-bottom: 1em;
-		padding: 1em 0;
-		text-align: center;
-		line-height: 1;
-	}
-	.title h1 {
-		margin: 0 0 0.5em 0;
-	}
-	.date {
-		margin-bottom: 0.5em;
-		color: rgb(var(--gray));
-	}
-	.last-updated-on {
-		font-style: italic;
-	}
-	.draft {
-		display: inline-block;
-		margin: 0 0 0.75em;
-		padding: 0.1em 0.55em;
-		border-radius: 999px;
-		background: rgb(var(--gray-light));
-		color: rgb(var(--gray-dark));
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.5em;
-		margin: 0 0 1em;
-		padding: 0;
-		list-style: none;
-	}
-	.tags li {
-		color: rgb(var(--gray));
-		font-size: 0.85rem;
-	}
-</style>
+</script>
+<script src="../scripts/mark.js"></script>

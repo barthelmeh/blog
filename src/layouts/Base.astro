@@ -19,8 +19,10 @@ const { title, description, image } = Astro.props;
 		<BaseHead title={title} description={description} image={image} />
 	</head>
 	<body>
-		<Header />
-		<slot />
-		<Footer />
+		<div class="sheet">
+			<Header />
+			<slot />
+			<Footer />
+		</div>
 	</body>
 </html>

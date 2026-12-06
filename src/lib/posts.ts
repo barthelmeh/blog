@@ -11,3 +11,10 @@ export async function getPosts(): Promise<Post[]> {
 
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
+
+/** A quiet reading-time label, rounded to the nearest minute. */
+export function readingTime(body: string | undefined): string {
+	const words = body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
+	const minutes = Math.max(1, Math.round(words / 220));
+	return `${minutes} min`;
+}
