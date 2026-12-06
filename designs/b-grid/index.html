@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inconsolata:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <a class="mast-name" href="index.html">Notes</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html" aria-current="page">Writing</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="index">
+      <section class="latest" aria-labelledby="latest-label">
+        <p class="label" id="latest-label">Latest</p>
+        <article class="feature">
+          <h1>
+            <a href="article.html" data-slug="packet-on-the-way-out"
+              >What a packet actually <em>does</em> on the way out</a
+            >
+          </h1>
+          <p class="dek">
+            Following one packet from a socket write to the wire, and the places I had been waving my hands.
+          </p>
+          <p class="meta"><time datetime="2026-11-12">12 Nov 2026</time></p>
+        </article>
+      </section>
+
+      <section class="earlier" aria-labelledby="earlier-label">
+        <p class="label" id="earlier-label">Earlier</p>
+        <ol class="rows">
+          <li class="row" id="page-table-is-a-cache">
+            <time datetime="2026-10-28">28 Oct 2026</time>
+            <div class="row-body">
+              <h2>
+                <a href="#page-table-is-a-cache" data-slug="page-table-is-a-cache"
+                  >The page table is a cache</a
+                >
+              </h2>
+              <p class="dek">
+                Address translation stayed abstract until I started thinking of it as a cache with a terrible hit rate.
+              </p>
+            </div>
+          </li>
+          <li class="row" id="small-tcp-stack">
+            <time datetime="2026-10-04">4 Oct 2026</time>
+            <div class="row-body">
+              <h2>
+                <a href="#small-tcp-stack" data-slug="small-tcp-stack"
+                  >Building a small TCP stack, badly</a
+                >
+              </h2>
+              <p class="dek">
+                What broke when I tried to implement just enough of TCP to carry a single request.
+              </p>
+            </div>
+          </li>
+          <li class="row" id="what-to-learn-next">
+            <time datetime="2026-09-18">18 Sep 2026</time>
+            <div class="row-body">
+              <h2>
+                <a href="#what-to-learn-next" data-slug="what-to-learn-next"
+                  >How I decide what to learn next</a
+                >
+              </h2>
+              <p class="dek">
+                A working list for the gap between using a framework and understanding the system under it.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>Notes, 2026</p>
+    </footer>
+
+    <canvas class="plate" data-hover-plate width="80" height="80" hidden aria-hidden="true"></canvas>
+    <script src="mark.js"></script>
+  </body>
+</html>

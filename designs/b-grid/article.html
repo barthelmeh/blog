@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What a packet actually does on the way out — Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inconsolata:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <a class="mast-name" href="index.html">Notes</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Writing</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="essay">
+      <header class="essay-head">
+        <p class="label">Networking</p>
+        <h1>What a packet actually <em>does</em> on the way out</h1>
+        <p class="meta"><time datetime="2026-11-12">12 Nov 2026</time> · 14 min</p>
+        <nav class="contents" aria-label="Contents">
+          <a href="#the-socket-call">The socket call</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="#what-the-kernel-copies">What the kernel copies</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="#the-routing-decision">The routing decision</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="#on-the-wire">On the wire</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="#what-i-still-dont-have">What I still don’t have</a>
+        </nav>
+      </header>
+
+      <div class="prose">
+        <p>
+          I have been calling <code>send</code> for years and could still not say, in order, what happens next. This note is the order, as far as I currently understand it.
+        </p>
+
+        <h2 id="the-socket-call">The socket call</h2>
+        <p>
+          A socket is a file descriptor with opinions. The call I make in user space does not put bytes on the wire. It copies them into a buffer the kernel owns, or it waits until there is room.
+        </p>
+        <pre class="code"><code>n = send(fd, buf, len, 0);
+if (n &lt; 0 &amp;&amp; errno == EAGAIN)
+    /* the buffer is full; the wire is not waiting for me */</code></pre>
+        <p>
+          The part I had been skipping was that wait. Backpressure is not an edge case. It is the normal way a fast writer hears about a slow reader.
+        </p>
+
+        <h2 id="what-the-kernel-copies">What the kernel copies</h2>
+        <p>
+          Once the bytes are in the socket buffer they are no longer my memory. The kernel will segment them, attach headers, and decide a route. I had been picturing a single packet leaving the process. There is a queue, and the packet I imagine is one slice of that queue.
+        </p>
+
+        <h2 id="the-routing-decision">The routing decision</h2>
+        <p>
+          The kernel looks at the destination and picks an interface. On my laptop that choice is usually boring, which is why I never looked at it.
+        </p>
+        <blockquote>
+          <p>The boring choice still has a table behind it.</p>
+        </blockquote>
+        <p>Reading that table is the first time the path stopped being a metaphor.</p>
+
+        <h2 id="on-the-wire">On the wire</h2>
+        <p>
+          After the interface, the bytes are a frame. Ethernet, then whatever the next hop speaks. I do not need the whole stack in my head. I need the seam where my buffer becomes someone else’s problem, and the seam where it becomes a signal.
+        </p>
+
+        <h2 id="what-i-still-dont-have">What I still don’t have</h2>
+        <p>
+          I can tell this story for one packet on a quiet machine. I cannot yet tell it for loss, or for the moment two cores touch the same socket. That is the next note.
+        </p>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <p>Notes, 2026</p>
+    </footer>
+
+    <canvas
+      class="plate"
+      data-essay-plate
+      data-slug="packet-on-the-way-out"
+      width="240"
+      height="280"
+      hidden
+      aria-hidden="true"
+    ></canvas>
+    <script src="mark.js"></script>
+  </body>
+</html>

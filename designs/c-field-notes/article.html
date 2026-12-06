@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What a packet actually does on the way out — Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inconsolata:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="sheet">
+      <header class="site-header">
+        <a class="wordmark" href="index.html">Notes</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Writing</a>
+          <a href="about.html">About</a>
+        </nav>
+      </header>
+
+      <main class="piece">
+        <aside class="meta-col">
+          <div class="meta-row">
+            <div class="k">Date</div>
+            <div class="v"><time datetime="2026-11-12">12 Nov 2026</time></div>
+          </div>
+          <div class="meta-row">
+            <div class="k">Reading time</div>
+            <div class="v">14 min</div>
+          </div>
+          <div class="meta-row">
+            <div class="k">Topic</div>
+            <div class="v"><span class="pill">Networking</span></div>
+          </div>
+          <div class="meta-row">
+            <div class="k">Kind</div>
+            <div class="v">Deep dive</div>
+          </div>
+          <div class="meta-row meta-row--note">
+            <div class="k">Working through</div>
+            <p class="meta-note">Following one packet from a socket write to the wire, and the places I had been waving my hands.</p>
+          </div>
+
+          <nav class="contents" aria-label="Contents">
+            <div class="k">Contents</div>
+            <ol>
+              <li><a href="#the-socket-call">The socket call</a></li>
+              <li><a href="#what-the-kernel-copies">What the kernel copies</a></li>
+              <li><a href="#the-routing-decision">The routing decision</a></li>
+              <li><a href="#on-the-wire">On the wire</a></li>
+              <li><a href="#what-i-still-dont-have">What I still don't have</a></li>
+            </ol>
+          </nav>
+
+          <figure class="fig">
+            <div class="mark-frame" data-mark data-mode="live" data-slug="packet-on-the-way-out"></div>
+            <figcaption class="figcap">Fig. 1</figcaption>
+          </figure>
+        </aside>
+
+        <article class="essay">
+          <h1 class="essay-title">What a packet actually does on the way out</h1>
+          <div class="essay-body">
+            <p>I have been calling <code>send</code> for years and could still not say, in order, what happens next. This note is the order, as far as I currently understand it.</p>
+
+            <h2 id="the-socket-call">The socket call</h2>
+            <p>A socket is a file descriptor with opinions. The call I make in user space does not put bytes on the wire. It copies them into a buffer the kernel owns, or it waits until there is room. The part I had been skipping was that wait. Backpressure is not an edge case. It is the normal way a fast writer hears about a slow reader.</p>
+            <pre><code>n = send(fd, buf, len, 0);
+if (n &lt; 0 &amp;&amp; errno == EAGAIN)
+    /* the buffer is full; the wire is not waiting for me */</code></pre>
+
+            <h2 id="what-the-kernel-copies">What the kernel copies</h2>
+            <p>Once the bytes are in the socket buffer they are no longer my memory. The kernel will segment them, attach headers, and decide a route. I had been picturing a single packet leaving the process. There is a queue, and the packet I imagine is one slice of that queue.</p>
+
+            <h2 id="the-routing-decision">The routing decision</h2>
+            <p>The kernel looks at the destination and picks an interface. On my laptop that choice is usually boring, which is why I never looked at it. The boring choice still has a table behind it. Reading that table is the first time the path stopped being a metaphor.</p>
+            <blockquote>The boring choice still has a table behind it.</blockquote>
+
+            <figure class="fig fig--diagram">
+              <div class="fig-frame">
+                <svg viewBox="0 0 360 48" role="img" aria-label="socket, kernel, and wire">
+                  <g fill="none" stroke="#1C2422" stroke-width="1">
+                    <rect x="0.5" y="10.5" width="96" height="28"></rect>
+                    <rect x="132.5" y="10.5" width="96" height="28"></rect>
+                    <rect x="264.5" y="10.5" width="96" height="28"></rect>
+                  </g>
+                  <g fill="none" stroke="rgba(28, 36, 34, 0.45)" stroke-width="1" stroke-linecap="square">
+                    <path d="M100 24.5 H124"></path>
+                    <path d="M118 21 L126 24.5 L118 28"></path>
+                    <path d="M232 24.5 H256"></path>
+                    <path d="M250 21 L258 24.5 L250 28"></path>
+                  </g>
+                  <g fill="#1C2422" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" text-anchor="middle" dominant-baseline="middle">
+                    <text x="48.5" y="24.5">socket</text>
+                    <text x="180.5" y="24.5">kernel</text>
+                    <text x="312.5" y="24.5">wire</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="figcap">Fig. 2. The seam.</figcaption>
+            </figure>
+
+            <h2 id="on-the-wire">On the wire</h2>
+            <p>After the interface, the bytes are a frame. Ethernet, then whatever the next hop speaks. I do not need the whole stack in my head. I need the seam where my buffer becomes someone else's problem, and the seam where it becomes a signal.</p>
+
+            <h2 id="what-i-still-dont-have">What I still don't have</h2>
+            <p>I can tell this story for one packet on a quiet machine. I cannot yet tell it for loss, or for the moment two cores touch the same socket. That is the next note.</p>
+          </div>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <p>Notes 2026</p>
+      </footer>
+    </div>
+    <script src="mark.js"></script>
+  </body>
+</html>

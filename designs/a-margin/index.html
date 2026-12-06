@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inconsolata:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-index">
+    <div class="page">
+      <header class="mast">
+        <a class="mast-name" href="index.html">Notes</a>
+        <nav class="mast-nav" aria-label="Pages">
+          <a href="index.html" aria-current="page">Writing</a>
+          <a href="about.html">About</a>
+        </nav>
+      </header>
+
+      <main class="index">
+        <article class="post lead">
+          <canvas
+            class="mark"
+            data-mark="packet-on-the-way-out"
+            width="150"
+            height="110"
+            aria-hidden="true"
+          ></canvas>
+          <p class="topic">Networking</p>
+          <h1 class="lead-title">
+            <a class="post-title" href="article.html">What a packet actually does on the way out</a>
+          </h1>
+          <p class="dek">
+            Following one packet from a socket write to the wire, and the places I had been waving my hands.
+          </p>
+          <p class="meta"><time datetime="2026-11-12">12 Nov 2026</time></p>
+        </article>
+
+        <div class="entries">
+          <article class="post entry">
+            <canvas
+              class="mark"
+              data-mark="page-table-is-a-cache"
+              width="150"
+              height="110"
+              aria-hidden="true"
+            ></canvas>
+            <time class="meta" datetime="2026-10-28">28 Oct 2026</time>
+            <h2>
+              <a class="post-title" href="#page-table-is-a-cache" data-stay>The page table is a cache</a>
+            </h2>
+            <p class="topic">Operating systems</p>
+          </article>
+
+          <article class="post entry">
+            <canvas
+              class="mark"
+              data-mark="small-tcp-stack"
+              width="150"
+              height="110"
+              aria-hidden="true"
+            ></canvas>
+            <time class="meta" datetime="2026-10-04">4 Oct 2026</time>
+            <h2>
+              <a class="post-title" href="#small-tcp-stack" data-stay>Building a small TCP stack, badly</a>
+            </h2>
+            <p class="topic">Networking</p>
+          </article>
+
+          <article class="post entry">
+            <canvas
+              class="mark"
+              data-mark="what-to-learn-next"
+              width="150"
+              height="110"
+              aria-hidden="true"
+            ></canvas>
+            <time class="meta" datetime="2026-09-18">18 Sep 2026</time>
+            <h2>
+              <a class="post-title" href="#what-to-learn-next" data-stay>How I decide what to learn next</a>
+            </h2>
+            <p class="topic">Practice</p>
+          </article>
+        </div>
+      </main>
+
+      <footer class="colophon">
+        <p>Notes <time datetime="2026">2026</time></p>
+      </footer>
+    </div>
+    <script src="mark.js"></script>
+  </body>
+</html>
