@@ -20,36 +20,92 @@
       </header>
 
       <main>
-        <div class="index-head">
-          <span class="k">Date</span>
-          <span class="k">Topic</span>
-          <span class="k">Title</span>
-        </div>
-        <ol class="index-list">
-          <li class="index-row is-lead">
-            <time class="row-date" datetime="2026-11-12">12 Nov 2026</time>
-            <span class="row-topic">Networking</span>
-            <a class="row-title" href="article.html">What a packet actually does on the way out</a>
-            <div class="trace-band" data-mark data-mode="hover" data-slug="packet-on-the-way-out"></div>
-            <p class="dek">Following one packet from a socket write to the wire, and the places I had been waving my hands.</p>
+        <a class="featured" href="article.html">
+          <div class="plate plate--feature" aria-hidden="true">
+            <svg viewBox="0 0 480 400" preserveAspectRatio="xMidYMid slice">
+              <rect width="480" height="400" fill="#e6e7e4"></rect>
+              <g fill="none" stroke="#1c2422" stroke-width="1.25">
+                <path d="M56 262C140 262 150 118 236 142s128 150 188 28"></path>
+                <circle cx="56" cy="262" r="4"></circle>
+                <circle cx="236" cy="142" r="4"></circle>
+                <circle cx="424" cy="170" r="4"></circle>
+              </g>
+              <circle cx="318" cy="214" r="6" fill="#1a6b62"></circle>
+              <g fill="none" stroke="rgba(28,36,34,0.28)" stroke-width="1">
+                <path d="M40 72H160"></path>
+                <path d="M40 88H112"></path>
+              </g>
+            </svg>
+          </div>
+          <div class="featured-copy">
+            <p class="k">Featured</p>
+            <h2>What a packet actually does on the way out</h2>
+            <p class="featured-dek">Following one packet from a socket write to the wire, and the places I had been waving my hands.</p>
+            <p class="featured-meta">
+              <span class="k">Networking</span>
+              <time datetime="2026-11-12">12 Nov 2026</time>
+            </p>
+          </div>
+        </a>
+
+        <ol class="cards">
+          <li>
+            <a class="card" href="article.html">
+              <div class="plate" aria-hidden="true">
+                <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice">
+                  <rect width="360" height="220" fill="#e6e7e4"></rect>
+                  <g fill="none" stroke="#1c2422" stroke-width="1.25">
+                    <rect x="48" y="46" width="264" height="28"></rect>
+                    <rect x="48" y="86" width="264" height="28"></rect>
+                    <rect x="48" y="126" width="264" height="28"></rect>
+                  </g>
+                  <rect x="48" y="126" width="88" height="28" fill="#1a6b62"></rect>
+                  <g fill="none" stroke="#f3f4f2" stroke-width="1.25">
+                    <path d="M64 140H120"></path>
+                  </g>
+                </svg>
+              </div>
+              <p class="k">Operating systems</p>
+              <h3>The page table is a cache</h3>
+              <time datetime="2026-10-28">28 Oct 2026</time>
+            </a>
           </li>
-          <li class="index-row">
-            <time class="row-date" datetime="2026-10-28">28 Oct 2026</time>
-            <span class="row-topic">Operating systems</span>
-            <a class="row-title" href="article.html">The page table is a cache</a>
-            <div class="trace-band" data-mark data-mode="hover" data-slug="page-table-is-a-cache"></div>
+          <li>
+            <a class="card" href="article.html">
+              <div class="plate" aria-hidden="true">
+                <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice">
+                  <rect width="360" height="220" fill="#e6e7e4"></rect>
+                  <g fill="none" stroke="#1c2422" stroke-width="1.25">
+                    <rect x="78" y="128" width="36" height="44"></rect>
+                    <rect x="132" y="96" width="36" height="76"></rect>
+                    <rect x="186" y="64" width="36" height="108"></rect>
+                    <rect x="240" y="108" width="36" height="64"></rect>
+                  </g>
+                  <rect x="186" y="64" width="36" height="10" fill="#1a6b62"></rect>
+                </svg>
+              </div>
+              <p class="k">Networking</p>
+              <h3>Building a small TCP stack, badly</h3>
+              <time datetime="2026-10-04">4 Oct 2026</time>
+            </a>
           </li>
-          <li class="index-row">
-            <time class="row-date" datetime="2026-10-04">4 Oct 2026</time>
-            <span class="row-topic">Networking</span>
-            <a class="row-title" href="article.html">Building a small TCP stack, badly</a>
-            <div class="trace-band" data-mark data-mode="hover" data-slug="small-tcp-stack"></div>
-          </li>
-          <li class="index-row">
-            <time class="row-date" datetime="2026-09-18">18 Sep 2026</time>
-            <span class="row-topic">Practice</span>
-            <a class="row-title" href="article.html">How I decide what to learn next</a>
-            <div class="trace-band" data-mark data-mode="hover" data-slug="what-to-learn-next"></div>
+          <li>
+            <a class="card" href="article.html">
+              <div class="plate" aria-hidden="true">
+                <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice">
+                  <rect width="360" height="220" fill="#e6e7e4"></rect>
+                  <g fill="none" stroke="#1c2422" stroke-width="1.25">
+                    <circle cx="180" cy="110" r="58"></circle>
+                    <circle cx="180" cy="110" r="28"></circle>
+                  </g>
+                  <circle cx="180" cy="110" r="5" fill="#1a6b62"></circle>
+                  <path d="M180 52V28" fill="none" stroke="#1c2422" stroke-width="1.25"></path>
+                </svg>
+              </div>
+              <p class="k">Practice</p>
+              <h3>How I decide what to learn next</h3>
+              <time datetime="2026-09-18">18 Sep 2026</time>
+            </a>
           </li>
         </ol>
       </main>
@@ -58,6 +114,5 @@
         <p>Notes 2026</p>
       </footer>
     </div>
-    <script src="mark.js"></script>
   </body>
 </html>

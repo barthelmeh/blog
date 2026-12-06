@@ -21,6 +21,22 @@
 
       <main class="piece">
         <aside class="meta-col">
+          <div class="margin-tools">
+            <a class="round-btn" href="index.html" aria-label="Back to writing">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H6"></path>
+                <path d="M11 7l-5 5 5 5"></path>
+              </svg>
+            </a>
+            <button class="round-btn margin-toggle" type="button" aria-expanded="true" aria-controls="margin-body" aria-label="Hide the margin">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <rect x="3.5" y="4.5" width="17" height="15" rx="1.5"></rect>
+                <path d="M9 4.5v15"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="margin-body" id="margin-body">
+            <div class="margin-body-inner">
           <div class="meta-row">
             <div class="k">Date</div>
             <div class="v"><time datetime="2026-11-12">12 Nov 2026</time></div>
@@ -57,6 +73,8 @@
             <div class="mark-frame" data-mark data-mode="live" data-slug="packet-on-the-way-out"></div>
             <figcaption class="figcap">Fig. 1</figcaption>
           </figure>
+            </div>
+          </div>
         </aside>
 
         <article class="essay">
@@ -115,5 +133,22 @@ if (n &lt; 0 &amp;&amp; errno == EAGAIN)
       </footer>
     </div>
     <script src="mark.js"></script>
+    <script>
+      (function () {
+        var piece = document.querySelector(".piece");
+        var toggle = document.querySelector(".margin-toggle");
+        var margin = document.getElementById("margin-body");
+        if (!piece || !toggle || !margin) return;
+
+        toggle.addEventListener("click", function () {
+          var hidden = piece.classList.toggle("is-margin-hidden");
+          toggle.setAttribute("aria-expanded", hidden ? "false" : "true");
+          toggle.setAttribute("aria-label", hidden ? "Show the margin" : "Hide the margin");
+          margin.setAttribute("aria-hidden", hidden ? "true" : "false");
+          if (hidden) margin.setAttribute("inert", "");
+          else margin.removeAttribute("inert");
+        });
+      })();
+    </script>
   </body>
 </html>
