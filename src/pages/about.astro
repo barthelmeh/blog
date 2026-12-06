@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, SOCIAL_LINKS } from '../consts';
 ---
 
 <Base title="About" description={`What ${SITE_TITLE} is writing, and who it is for.`}>
@@ -14,6 +14,21 @@ import { SITE_TITLE } from '../consts';
 			<div class="meta-row">
 				<div class="k">Who it's for</div>
 				<div class="v">Early-career engineers</div>
+			</div>
+			<div class="meta-row">
+				<div class="k">Find me</div>
+				<div class="v">
+					{
+						SOCIAL_LINKS.map((link, index) => (
+							<>
+								{index > 0 && <span aria-hidden="true"> / </span>}
+								<a href={link.href} rel="me noopener noreferrer" target="_blank">
+									{link.label}
+								</a>
+							</>
+						))
+					}
+				</div>
 			</div>
 		</aside>
 

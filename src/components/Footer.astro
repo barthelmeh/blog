@@ -1,9 +1,19 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, SOCIAL_LINKS } from '../consts';
+import SocialIcon from './SocialIcon.astro';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
 	<p>{SITE_TITLE} {year}</p>
+	<nav class="site-social" aria-label="Profiles">
+		{
+			SOCIAL_LINKS.map((link) => (
+				<a href={link.href} rel="me noopener noreferrer" target="_blank" aria-label={link.label}>
+					<SocialIcon name={link.id} />
+				</a>
+			))
+		}
+	</nav>
 </footer>

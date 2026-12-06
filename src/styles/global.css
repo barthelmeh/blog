@@ -119,9 +119,36 @@ img {
 }
 
 .site-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.6rem 1.5rem;
 	margin-top: 4.5rem;
 	padding-top: 0.8rem;
 	border-top: 1px solid var(--hairline);
+}
+
+.site-social {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+}
+
+.site-social a {
+	display: flex;
+	color: var(--ink);
+}
+
+.site-social a:hover,
+.site-social a:focus-visible {
+	color: var(--accent);
+}
+
+.site-social svg {
+	display: block;
+	width: 15px;
+	height: 15px;
 }
 
 .site-footer p {
