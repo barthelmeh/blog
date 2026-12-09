@@ -16,12 +16,11 @@ interface Props {
 	updatedDate?: Date;
 	tags: string[];
 	draft?: boolean;
-	slug: string;
 	body?: string;
 	headings: Heading[];
 }
 
-const { title, description, pubDate, updatedDate, tags, draft, slug, body, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, draft, body, headings } = Astro.props;
 const contents = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const topic = tags[0];
 ---
@@ -131,10 +130,6 @@ const topic = tags[0];
 							</nav>
 						)
 					}
-					<figure class="fig" aria-hidden="true">
-						<div class="mark-frame" data-mark data-mode="live" data-slug={slug}></div>
-						<figcaption class="figcap">Fig. 1</figcaption>
-					</figure>
 				</div>
 			</div>
 		</aside>
@@ -162,4 +157,4 @@ const topic = tags[0];
 		});
 	}
 </script>
-<script src="../scripts/mark.js"></script>
+<script src="../scripts/contents.js"></script>

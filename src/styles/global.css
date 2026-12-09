@@ -385,13 +385,6 @@ button.round-btn {
   opacity: 0;
 }
 
-.mark-frame svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .piece {
   display: block;
 }
@@ -460,30 +453,6 @@ button.round-btn {
 .contents a:focus-visible,
 .contents a.is-active {
   color: var(--accent);
-}
-
-.fig {
-  margin: 0.95rem 0 0;
-}
-
-.mark-frame,
-.fig-frame {
-  border: 1px solid var(--hairline);
-  background: transparent;
-}
-
-.mark-frame {
-  height: 104px;
-}
-
-.figcap {
-  margin: 0.45rem 0 0;
-  font-family: var(--mono);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  color: var(--ink);
 }
 
 .essay {
