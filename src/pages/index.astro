@@ -1,57 +1,50 @@
 ---
-import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
-import { getPosts } from '../lib/posts';
+import { getPosts, readingTime } from '../lib/posts';
 
 const posts = await getPosts();
-const [featured, ...earlier] = posts;
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<main>
-		<h1 class="sr-only">Writing</h1>
+	<main class="index">
+		<header class="index-intro">
+			<h1 class="index-title">Writing</h1>
+		</header>
+
 		{
-			featured && (
-				<a class="featured" href={`/blog/${featured.id}/`}>
-					<div class="plate plate--feature">
-						{featured.data.heroImage && (
-							<Image src={featured.data.heroImage} alt="" width={960} height={800} />
-						)}
-					</div>
-					<div class="featured-copy">
-						<p class="k">Featured</p>
-						{featured.data.draft && <p class="k">Draft</p>}
-						<h2>{featured.data.title}</h2>
-						<p class="featured-dek">{featured.data.description}</p>
-						<p class="featured-meta">
-							{featured.data.tags[0] && <span class="k">{featured.data.tags[0]}</span>}
-							<FormattedDate date={featured.data.pubDate} />
-						</p>
-					</div>
-				</a>
-			)
-		}
-		{
-			earlier.length > 0 && (
-				<ol class="cards">
-					{earlier.map((post) => (
-						<li>
-							<a class="card" href={`/blog/${post.id}/`}>
-								<div class="plate">
-									{post.data.heroImage && (
-										<Image src={post.data.heroImage} alt="" width={720} height={450} />
-									)}
-								</div>
-								{post.data.draft && <p class="k">Draft</p>}
-								{post.data.tags[0] && <p class="k">{post.data.tags[0]}</p>}
-								<h3>{post.data.title}</h3>
-								<FormattedDate date={post.data.pubDate} />
-							</a>
-						</li>
-					))}
+			posts.length > 0 ? (
+				<ol class="index-list">
+					{posts.map((post, index) => {
+						const topic = post.data.tags[0];
+						return (
+							<li>
+								<a
+									class:list={['index-entry', { 'index-entry--lead': index === 0 }]}
+									href={`/blog/${post.id}/`}
+								>
+									<div class="index-entry-date">
+										<FormattedDate date={post.data.pubDate} />
+									</div>
+									<div class="index-entry-body">
+										<div class="index-entry-meta">
+											{post.data.draft && <span class="k">Draft</span>}
+											{topic && <span class="pill">{topic}</span>}
+											<span class="index-read">{readingTime(post.body)}</span>
+										</div>
+										<h2>{post.data.title}</h2>
+										{post.data.description && (
+											<p class="index-dek">{post.data.description}</p>
+										)}
+									</div>
+								</a>
+							</li>
+						);
+					})}
 				</ol>
+			) : (
+				<p class="index-empty">Nothing published yet.</p>
 			)
 		}
 	</main>
