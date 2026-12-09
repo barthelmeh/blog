@@ -51,7 +51,19 @@ Exploring concepts in computer science and software engineering, particularly th
 Potential topics include:
 
 - Networking, TCP/IP and network protocols.
-- Operating systems and computer architecture
+- Operating systems and computer architecture.
+- Data structures and algorithms in practice.
+- Language internals and runtime behavior.
+
+### 2. Project Notes
+
+Build logs, design decisions, and retrospectives on personal projects (including this site).
+
+### 3. Career and Craft
+
+Reflections on growing as an engineer: learning habits, code review, collaboration, and navigating early-career uncertainty.
+
+---
 
 # Astro AGENTS.md
 
@@ -64,6 +76,29 @@ astro dev --background
 ```
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+`pnpm dev` runs `astro dev stop` first (via `predev`) so a leftover background server does not block the port. Use `pnpm dev` for a foreground server, or `astro dev --background` when you want it detached.
+
+On first `dev` or `build`, the **terrain pregen** integration fetches elevation data for each post slug (network required). Output goes to `public/terrain/<slug>/` (gitignored).
+
+## Generative graphics (sibling repo)
+
+Terrain art is **not** vendored inside this repository. It comes from a separate checkout:
+
+```text
+personal-projects/
+  blog/                    ← this repo
+  generative-graphics/     ← sibling repo
+```
+
+- npm link: `"generative-graphics": "file:../generative-graphics"` in `package.json`.
+- Full linking and asset pipeline: [docs/generative-graphics.md](docs/generative-graphics.md).
+
+**Blog responsibilities:** Astro integration (`src/integrations/terrain-pregen.ts`), home-page heat map images, post-margin WebGL viewer (`src/components/TerrainMargin.astro`, `src/scripts/terrain-viewer.ts`), `three` dependency.
+
+**generative-graphics responsibilities:** slug → NZ tile selection, Terrarium fetch, `buildTerrain`, stipple viewer implementation. Use that repo’s `pnpm heightmap` / preview scripts when iterating on shaders or catalog data.
+
+Post slugs for terrain match `post.id` (markdown filename stem), same as `/blog/<id>/` URLs.
 
 ## Documentation
 

@@ -235,6 +235,52 @@ p.k {
   color: inherit;
 }
 
+
+.index-entry-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.index-entry-terrain {
+  display: block;
+  width: 5.25rem;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+}
+
+.terrain-margin {
+  margin-top: 0.35rem;
+  margin-bottom: 0.15rem;
+}
+
+.terrain-margin-fallback,
+.terrain-margin-canvas {
+  display: block;
+  width: 100%;
+  max-width: min(240px, 100%);
+  aspect-ratio: 1;
+}
+
+.terrain-margin-canvas {
+  min-height: 180px;
+  background: var(--paper);
+}
+
+.terrain-margin-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.terrain-margin-canvas[hidden],
+.terrain-margin-fallback[hidden] {
+  display: none;
+}
+
 .index-entry-date time {
   font-family: var(--mono);
   font-weight: 400;
@@ -380,23 +426,6 @@ button.round-btn {
 
 .meta-row .k {
   white-space: nowrap;
-}
-
-.meta-row--note {
-  grid-template-columns: 1fr;
-  row-gap: 0.28rem;
-  padding-top: 0.72rem;
-  padding-bottom: 0.9rem;
-}
-
-.meta-note {
-  margin: 0;
-  max-width: 28em;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 16.5px;
-  line-height: 1.45;
-  color: var(--ink);
 }
 
 .contents {
@@ -634,6 +663,19 @@ button.round-btn {
 }
 
 @media (max-width: 720px) {
+  .index-entry-date {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 0.65rem;
+  }
+
+  .index-entry-terrain {
+    width: 4.5rem;
+    flex-shrink: 0;
+  }
+
   .sheet {
     width: min(1120px, calc(100% - 32px));
     padding-top: 1.6rem;

@@ -16,6 +16,6 @@ const post = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<Post {...post.data} body={post.body} headings={headings}>
+<Post {...post.data} body={post.body} headings={headings} slug={post.id}>
 	<Content />
 </Post>

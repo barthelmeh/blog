@@ -1,0 +1,21 @@
+---
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<div class="terrain-margin">
+	<img
+		class="terrain-margin-fallback"
+		src={`/terrain/${slug}/height-map.png`}
+		alt=""
+		width="256"
+		height="256"
+		loading="lazy"
+		decoding="async"
+	/>
+	<div class="terrain-margin-canvas" data-terrain-slug={slug}></div>
+</div>
+<script src="../scripts/terrain-viewer.ts"></script>

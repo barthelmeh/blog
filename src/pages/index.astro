@@ -26,6 +26,15 @@ const posts = await getPosts();
 								>
 									<div class="index-entry-date">
 										<FormattedDate date={post.data.pubDate} />
+										<img
+											class="index-entry-terrain"
+											src={`/terrain/${post.id}/height-map.png`}
+											alt=""
+											width="256"
+											height="256"
+											loading="lazy"
+											decoding="async"
+										/>
 									</div>
 									<div class="index-entry-body">
 										<div class="index-entry-meta">

@@ -3,11 +3,23 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { terrainPregen } from './src/integrations/terrain-pregen.ts';
 
 // https://astro.build/config
 export default defineConfig({
+	vite: {
+		optimizeDeps: {
+			include: ['three'],
+		},
+		server: {
+			// `file:../generative-graphics` lives under node_modules; watch it in dev.
+			watch: {
+				ignored: ['**/node_modules/**', '!**/node_modules/generative-graphics/**'],
+			},
+		},
+	},
 	site: 'https://example.com',
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap(), terrainPregen()],
 	redirects: {
 		'/blog': '/',
 	},

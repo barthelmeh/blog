@@ -7,6 +7,8 @@ pnpm install
 pnpm dev
 ```
 
+This repo expects [`generative-graphics`](../generative-graphics) as a **sibling directory** (separate git checkout). See [docs/generative-graphics.md](docs/generative-graphics.md) for how they link and how terrain assets are generated.
+
 Set `draft: true` in a post's frontmatter to hide it from production. Drafts still show while `pnpm dev` is running.
 
 Deployed to Cloudflare static pages through github integration.

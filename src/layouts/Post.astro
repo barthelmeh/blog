@@ -1,5 +1,6 @@
 ---
 import FormattedDate from '../components/FormattedDate.astro';
+import TerrainMargin from '../components/TerrainMargin.astro';
 import Base from './Base.astro';
 import { readingTime } from '../lib/posts';
 
@@ -18,9 +19,10 @@ interface Props {
 	draft?: boolean;
 	body?: string;
 	headings: Heading[];
+	slug: string;
 }
 
-const { title, description, pubDate, updatedDate, tags, draft, body, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, draft, body, headings, slug } = Astro.props;
 const contents = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const topic = tags[0];
 ---
@@ -106,14 +108,7 @@ const topic = tags[0];
 							</div>
 						)
 					}
-					{
-						description && (
-							<div class="meta-row meta-row--note">
-								<div class="k">Working through</div>
-								<p class="meta-note">{description}</p>
-							</div>
-						)
-					}
+					<TerrainMargin slug={slug} />
 					{
 						contents.length > 0 && (
 							<nav class="contents" aria-label="Contents">
