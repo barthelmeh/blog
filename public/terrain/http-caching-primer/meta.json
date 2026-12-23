@@ -1,0 +1,19 @@
+{
+  "slug": "http-caching-primer",
+  "z": 12,
+  "x": 3977,
+  "y": 2631,
+  "lat": -45.55251682649997,
+  "lon": 169.5849609375,
+  "bbox": {
+    "lonWest": 169.541015625,
+    "lonEast": 169.62890625,
+    "latSouth": -45.58328975600631,
+    "latNorth": -45.52174389699363
+  },
+  "width": 256,
+  "height": 256,
+  "elevationMin": 601.14453125,
+  "elevationMax": 987.078125,
+  "reliefM": 385.93359375
+}

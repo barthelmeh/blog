@@ -1,0 +1,19 @@
+{
+  "slug": "tcp-three-way-handshake",
+  "z": 12,
+  "x": 3954,
+  "y": 2628,
+  "lat": -45.367575943136096,
+  "lon": 167.5634765625,
+  "bbox": {
+    "lonWest": 167.51953125,
+    "lonEast": 167.607421875,
+    "latSouth": -45.39844997630408,
+    "latNorth": -45.33670190996811
+  },
+  "width": 256,
+  "height": 256,
+  "elevationMin": 200.91796875,
+  "elevationMax": 1520.33984375,
+  "reliefM": 1319.421875
+}

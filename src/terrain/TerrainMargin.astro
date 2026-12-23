@@ -1,0 +1,52 @@
+---
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<div class="terrain-margin">
+	<img
+		class="terrain-margin-fallback"
+		src={`/terrain/${slug}/height-map.png`}
+		alt=""
+		width="256"
+		height="256"
+		loading="lazy"
+		decoding="async"
+	/>
+	<div class="terrain-margin-canvas" data-terrain-slug={slug}></div>
+</div>
+<script src="./client.ts"></script>
+
+<style>
+	.terrain-margin {
+		margin-top: 0.35rem;
+		margin-bottom: 0.15rem;
+	}
+
+	.terrain-margin-fallback,
+	.terrain-margin-canvas {
+		display: block;
+		width: 100%;
+		max-width: min(240px, 100%);
+		aspect-ratio: 1;
+	}
+
+	.terrain-margin-canvas {
+		min-height: 180px;
+		background: transparent;
+	}
+
+	.terrain-margin-canvas :global(canvas) {
+		display: block;
+		width: 100% !important;
+		height: 100% !important;
+	}
+
+	.terrain-margin-canvas[hidden],
+	.terrain-margin-fallback[hidden] {
+		display: none;
+	}
+</style>

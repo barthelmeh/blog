@@ -79,11 +79,11 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 `pnpm dev` runs `astro dev stop` first (via `predev`) so a leftover background server does not block the port. Use `pnpm dev` for a foreground server, or `astro dev --background` when you want it detached.
 
-On first `dev` or `build`, the **terrain pregen** integration fetches elevation data for each post slug (network required). Output goes to `public/terrain/<slug>/` (gitignored).
+Per-post terrain files live in `public/terrain/<slug>/` and are **committed**. Cloudflare does not generate them. After adding a post, run `pnpm generate:terrain` (needs the sibling repo + network) and commit the new folder. `pnpm build` runs `verify:terrain` first and fails if a published slug is missing assets.
 
 ## Generative graphics (sibling repo)
 
-Terrain art is **not** vendored inside this repository. It comes from a separate checkout:
+Height-map **generation** lives in a separate checkout. The blog does not depend on it at install or deploy time.
 
 ```text
 personal-projects/
@@ -91,12 +91,11 @@ personal-projects/
   generative-graphics/     ← sibling repo
 ```
 
-- npm link: `"generative-graphics": "file:../generative-graphics"` in `package.json`.
-- Full linking and asset pipeline: [docs/generative-graphics.md](docs/generative-graphics.md).
+- Full pipeline: [docs/generative-graphics.md](docs/generative-graphics.md).
+- Local generate: `pnpm generate:terrain` imports `../generative-graphics/lib/build-terrain.js`.
+- Viewer: `src/terrain/` (stipple WebGL). Home-page cards use `height-map.png`.
 
-**Blog responsibilities:** Astro integration (`src/integrations/terrain-pregen.ts`), home-page heat map images, post-margin WebGL viewer (`src/components/TerrainMargin.astro`, `src/scripts/terrain-viewer.ts`), `three` dependency.
-
-**generative-graphics responsibilities:** slug → NZ tile selection, Terrarium fetch, `buildTerrain`, stipple viewer implementation. Use that repo’s `pnpm heightmap` / preview scripts when iterating on shaders or catalog data.
+**generative-graphics responsibilities:** slug → NZ tile selection, Terrarium fetch, `buildTerrain`. Use that repo’s `pnpm heightmap` / preview scripts when iterating on catalog data.
 
 Post slugs for terrain match `post.id` (markdown filename stem), same as `/blog/<id>/` URLs.
 

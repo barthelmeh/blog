@@ -7,7 +7,7 @@ pnpm install
 pnpm dev
 ```
 
-This repo expects [`generative-graphics`](../generative-graphics) as a **sibling directory** (separate git checkout). See [docs/generative-graphics.md](docs/generative-graphics.md) for how they link and how terrain assets are generated.
+Per-post terrain files in `public/terrain/` are generated locally (`pnpm generate:terrain`) and committed. That command needs the [`generative-graphics`](../generative-graphics) sibling checkout. See [docs/generative-graphics.md](docs/generative-graphics.md). Cloudflare builds only verify that those files exist.
 
 Set `draft: true` in a post's frontmatter to hide it from production. Drafts still show while `pnpm dev` is running.
 
