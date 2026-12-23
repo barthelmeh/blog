@@ -66,15 +66,18 @@ export function createStippleMaterial({
 	reliefScale?: number;
 } = {}): THREE.ShaderMaterial {
 	const colors = STIPPLE_PALETTES[palette];
+	const uInk = ink instanceof THREE.Color ? ink.clone() : new THREE.Color(ink ?? colors.ink);
+	const uPaper = paper instanceof THREE.Color ? paper.clone() : new THREE.Color(paper ?? colors.paper);
 	return new THREE.ShaderMaterial({
 		uniforms: {
-			uInk: { value: new THREE.Color(ink ?? colors.ink) },
-			uPaper: { value: new THREE.Color(paper ?? colors.paper) },
+			uInk: { value: uInk },
+			uPaper: { value: uPaper },
 			uDotPitch: { value: dotPitch },
 			uDotRadius: { value: dotRadius },
 			uReliefScale: { value: reliefScale },
 		},
 		vertexShader,
 		fragmentShader,
+		toneMapped: false,
 	});
 }

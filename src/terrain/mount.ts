@@ -21,9 +21,14 @@ function frameCamera(
 	controls.update();
 }
 
-function cssColor(variable: string, fallback: string): THREE.Color {
-	const value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
-	return new THREE.Color(value || fallback);
+/**
+ * CSS colours as display-referred sRGB. ShaderMaterial writes them as-is,
+ * so we undo Three's linear working-space conversion.
+ */
+function cssSrgb(css: string, fallback: string): THREE.Color {
+	const color = new THREE.Color(css || fallback);
+	color.convertLinearToSRGB();
+	return color;
 }
 
 export async function mountTerrainViewer(
@@ -47,8 +52,9 @@ export async function mountTerrainViewer(
 		throw new Error(`heights.bin: expected ${expected} floats, got ${heights.length}`);
 	}
 
-	const paper = cssColor('--paper', '#f3f4f2');
-	const ink = cssColor('--ink', '#1c2422');
+	const page = getComputedStyle(document.documentElement);
+	const paper = cssSrgb(page.backgroundColor, '#f3f4f2');
+	const ink = cssSrgb(page.getPropertyValue('--ink').trim(), '#1c2422');
 	const { object: terrain, sizeX, sizeZ } = buildBars(heights, meta, { paper, ink });
 
 	const scene = new THREE.Scene();
@@ -57,7 +63,10 @@ export async function mountTerrainViewer(
 
 	const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 100);
 	const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+	renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+	renderer.toneMapping = THREE.NoToneMapping;
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+	renderer.setClearColor(paper, 0);
 	container.replaceChildren(renderer.domElement);
 
 	const controls = new OrbitControls(camera, renderer.domElement);
